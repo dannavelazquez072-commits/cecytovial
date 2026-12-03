@@ -1,0 +1,38 @@
+/* ESTILOS DEL ASISTENTE: ventana, mensajes, sugerencias y controles del chat. */
+/* Estilos específicos del asistente: preguntas sugeridas, enlaces y mensajes. */
+.suggested-questions #suggestedButtons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.4rem}
+
+.suggested-questions button{
+    border:1px solid #dce8d4;
+    background:#f4f8ef;
+    color:#35591b;
+    padding:.38rem .58rem;
+    border-radius:9px;
+    font-size:.73rem;
+    font-weight:750}
+
+.suggested-questions button:hover{
+        background:#e5f0d9;
+        border-color:#b8d19f}
+        
+.message-content a{
+    font-weight:800;
+    color:var(--steel)}
+    
+.message-content .ai-link{
+    display:inline-flex;
+    margin-top:.6rem;
+    padding:.55rem .75rem;
+    background:var(--steel);
+    color:#fff;
+    border-radius:9px;
+    text-decoration:none}
+
+.message-content .ai-link:hover{
+        background:var(--night)}
+        
+.bot-message .message-content{
+    line-height:1.55}

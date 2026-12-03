@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CECYTO Vial · Panel de administración</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    .bg-forest{background:#05270B}.btn-olive{background:#2F5C1A;color:#fff;border:0}.btn-olive:hover{background:#05270B;color:#fff}
+    .stat-card{border:1px solid #dce8d8;border-radius:16px}.stat-card .num{font-size:2rem;font-weight:800;color:#2F5C1A}
+    .nav-tabs .nav-link.active{color:#05270B;font-weight:700;border-bottom:3px solid #8AB640}.nav-tabs .nav-link{color:#2F5C1A}
+    .cell-text{max-width:420px;white-space:pre-wrap;word-break:break-word}
+    body{background:#f4f8ef}
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-forest">
+    <div class="container">
+      <span class="navbar-brand"><i class="bi bi-shield-lock-fill"></i> CECYTO Vial · Administración</span>
+      <div class="d-flex align-items-center gap-3 text-white">
+        <small><i class="bi bi-person-circle"></i> {{ admin_name }}</small>
+        <form method="post" action="/logout" class="m-0"><button class="btn btn-sm btn-outline-light">Cerrar sesión</button></form>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    {% for message in get_flashed_messages() %}<div class="alert alert-warning">{{ message }}</div>{% endfor %}
+    <div id="pageAlert" class="alert alert-danger d-none" role="alert"></div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Usuarios registrados</small><div class="num">{{ users|length }}</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Opiniones</small><div class="num">{{ opiniones|length }}</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Propuestas</small><div class="num">{{ propuestas|length }}</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Calificación promedio</small><div class="num">{{ promedio if promedio is not none else '—' }}</div></div></div>
+    </div>
+
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-op" type="button">Opiniones ({{ opiniones|length }})</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-pr" type="button">Propuestas ({{ propuestas|length }})</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-us" type="button">Usuarios ({{ users|length }})</button></li>
+    </ul>
+
+    <div class="tab-content bg-white border border-top-0 rounded-bottom p-3">
+      <!-- Opiniones: leer / editar / eliminar -->
+      <div class="tab-pane fade show active" id="tab-op">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Fecha</th><th>Usuario</th><th>Categoría</th><th>Calificación</th><th>Comentario</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+            {% for f in opiniones %}
+              <tr>
+                <td class="text-nowrap">{{ (f.fecha or '')[:16]|replace('T',' ') }}</td>
+                <td>{{ f.nombre_mostrado }}<br><small class="text-muted">{{ f.users.correo if f.users else '—' }}</small></td>
+                <td><span class="badge text-bg-secondary">{{ f.categoria }}</span></td>
+                <td class="text-warning text-nowrap">{{ '★' * (f.calificacion or 0) }}<span class="text-muted">{{ '☆' * (5 - (f.calificacion or 0)) }}</span></td>
+                <td class="cell-text">{{ f.comentario }}</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-success js-edit-fb" data-id="{{ f.id }}" data-tipo="opinion" data-titulo="" data-calificacion="{{ f.calificacion or 5 }}" data-comentario="{{ f.comentario }}" title="Editar"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-outline-danger js-del-fb" data-id="{{ f.id }}" title="Eliminar"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            {% else %}<tr><td colspan="6" class="text-center text-muted py-4">Aún no hay opiniones.</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Propuestas: leer / editar / eliminar -->
+      <div class="tab-pane fade" id="tab-pr">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Fecha</th><th>Usuario</th><th>Categoría</th><th>Zona</th><th>Título</th><th>Descripción</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+            {% for f in propuestas %}
+              <tr>
+                <td class="text-nowrap">{{ (f.fecha or '')[:16]|replace('T',' ') }}</td>
+                <td>{{ f.nombre_mostrado }}<br><small class="text-muted">{{ f.users.correo if f.users else '—' }}</small></td>
+                <td><span class="badge text-bg-secondary">{{ f.categoria }}</span></td>
+                <td>{{ f.zona or '—' }}</td>
+                <td><strong>{{ f.titulo }}</strong></td>
+                <td class="cell-text">{{ f.comentario }}</td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-success js-edit-fb" data-id="{{ f.id }}" data-tipo="propuesta" data-titulo="{{ f.titulo }}" data-calificacion="" data-comentario="{{ f.comentario }}" title="Editar"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-outline-danger js-del-fb" data-id="{{ f.id }}" title="Eliminar"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            {% else %}<tr><td colspan="7" class="text-center text-muted py-4">Aún no hay propuestas.</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- Usuarios: crear / leer / editar / eliminar -->
+      <div class="tab-pane fade" id="tab-us">
+        <div class="d-flex justify-content-end mb-2">
+          <button class="btn btn-olive btn-sm" id="btnNewUser"><i class="bi bi-person-plus"></i> Nuevo usuario</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Registro</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+            {% for u in users %}
+              <tr>
+                <td>{{ u.nombre }}{% if u.id == current_id %} <span class="badge text-bg-warning">tú</span>{% endif %}</td><td>{{ u.correo }}</td>
+                <td><span class="badge {{ 'text-bg-success' if u.rol == 'admin' else 'text-bg-light border' }}">{{ u.rol }}</span></td>
+                <td class="text-nowrap">{{ (u.fecha_registro or '')[:16]|replace('T',' ') }}</td>
+                <td class="text-end text-nowrap">
+                  {% if u.rol != 'admin' or u.id == current_id %}
+                  <button class="btn btn-sm btn-outline-success js-edit-user" data-id="{{ u.id }}" data-nombre="{{ u.nombre }}" data-correo="{{ u.correo }}" title="Editar"><i class="bi bi-pencil"></i></button>
+                  {% endif %}
+                  {% if u.rol != 'admin' %}
+                  <button class="btn btn-sm btn-outline-danger js-del-user" data-id="{{ u.id }}" data-nombre="{{ u.nombre }}" title="Eliminar"><i class="bi bi-trash"></i></button>
+                  {% endif %}
+                </td>
+              </tr>
+            {% else %}<tr><td colspan="5" class="text-center text-muted py-4">Sin usuarios.</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <small class="text-muted">El rol «admin» solo se asigna desde la base de datos (crear_admin.py o SQL Editor), nunca desde esta pantalla.</small>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: crear / editar usuario -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="userModalTitle">Usuario</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <div class="alert alert-danger d-none" id="userErr" role="alert"></div>
+        <input type="hidden" id="uId">
+        <div class="mb-3"><label class="form-label" for="uNombre">Nombre</label><input class="form-control" id="uNombre" maxlength="100"></div>
+        <div class="mb-3"><label class="form-label" for="uCorreo">Correo</label><input class="form-control" id="uCorreo" type="email" maxlength="254"></div>
+        <div class="mb-1"><label class="form-label" for="uPass" id="uPassLabel">Contraseña</label><input class="form-control" id="uPass" type="password" autocomplete="new-password"><div class="form-text" id="uPassHelp">Mínimo 10 caracteres.</div></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-olive" id="btnSaveUser">Guardar</button></div>
+    </div></div>
+  </div>
+
+  <!-- Modal: editar opinión / propuesta -->
+  <div class="modal fade" id="fbModal" tabindex="-1" aria-labelledby="fbModalTitle" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="fbModalTitle">Editar registro</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <div class="alert alert-danger d-none" id="fbErr" role="alert"></div>
+        <input type="hidden" id="fId"><input type="hidden" id="fTipo">
+        <div class="mb-3" id="fTituloBox"><label class="form-label" for="fTitulo">Título</label><input class="form-control" id="fTitulo" maxlength="90"></div>
+        <div class="mb-3" id="fCalBox"><label class="form-label" for="fCal">Calificación</label>
+          <select class="form-select" id="fCal"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        <div class="mb-1"><label class="form-label" for="fComentario">Comentario / descripción</label><textarea class="form-control" id="fComentario" rows="4" maxlength="600"></textarea></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-olive" id="btnSaveFb">Guardar</button></div>
+    </div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  // Todas las acciones llaman a la API de Flask (que valida el rol admin) y recargan la página.
+  const $ = id => document.getElementById(id);
+  async function api(method, url, body) {
+    const r = await fetch(url, {method, headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { location.href = '/login'; throw new Error('Sesión expirada'); }
+    if (!r.ok) throw new Error(j.error || 'Ocurrió un error.');
+    return j;
+  }
+  function done() { const a = document.querySelector('.nav-link.active'); sessionStorage.setItem('adminTab', a.dataset.bsTarget); location.reload(); }
+  function showErr(id, msg) { const e = $(id); e.textContent = msg; e.classList.remove('d-none'); }
+  function pageErr(msg) { const e = $('pageAlert'); e.textContent = msg; e.classList.remove('d-none'); window.scrollTo(0, 0); }
+
+  // Recuerda la pestaña activa después de recargar.
+  const savedTab = sessionStorage.getItem('adminTab');
+  if (savedTab) { const b = document.querySelector(`[data-bs-target="${savedTab}"]`); if (b) bootstrap.Tab.getOrCreateInstance(b).show(); sessionStorage.removeItem('adminTab'); }
+
+  // ---- Usuarios ----
+  const userModal = new bootstrap.Modal($('userModal'));
+  function openUser(u) {
+    $('userErr').classList.add('d-none');
+    $('uId').value = u ? u.id : ''; $('uNombre').value = u ? u.nombre : ''; $('uCorreo').value = u ? u.correo : ''; $('uPass').value = '';
+    $('userModalTitle').textContent = u ? 'Editar usuario' : 'Nuevo usuario';
+    $('uPassLabel').textContent = u ? 'Contraseña nueva (opcional)' : 'Contraseña';
+    $('uPassHelp').textContent = u ? 'Déjala vacía para conservar la actual.' : 'Mínimo 10 caracteres.';
+    userModal.show();
+  }
+  $('btnNewUser').addEventListener('click', () => openUser(null));
+  document.querySelectorAll('.js-edit-user').forEach(b => b.addEventListener('click', () => openUser(b.dataset)));
+  $('btnSaveUser').addEventListener('click', async () => {
+    const id = $('uId').value, body = {nombre: $('uNombre').value, correo: $('uCorreo').value, password: $('uPass').value};
+    try { await (id ? api('PUT', '/api/admin/usuarios/' + id, body) : api('POST', '/api/admin/usuarios', body)); done(); }
+    catch (e) { showErr('userErr', e.message); }
+  });
+  document.querySelectorAll('.js-del-user').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm(`¿Eliminar a "${b.dataset.nombre}" y todos sus registros? Esta acción no se puede deshacer.`)) return;
+    try { await api('DELETE', '/api/admin/usuarios/' + b.dataset.id); done(); } catch (e) { pageErr(e.message); }
+  }));
+
+  // ---- Opiniones y propuestas ----
+  const fbModal = new bootstrap.Modal($('fbModal'));
+  document.querySelectorAll('.js-edit-fb').forEach(b => b.addEventListener('click', () => {
+    const d = b.dataset;
+    $('fbErr').classList.add('d-none');
+    $('fId').value = d.id; $('fTipo').value = d.tipo; $('fComentario').value = d.comentario;
+    $('fTituloBox').classList.toggle('d-none', d.tipo !== 'propuesta'); $('fCalBox').classList.toggle('d-none', d.tipo !== 'opinion');
+    $('fTitulo').value = d.titulo; $('fCal').value = d.calificacion || '5';
+    $('fbModalTitle').textContent = d.tipo === 'propuesta' ? 'Editar propuesta' : 'Editar opinión';
+    fbModal.show();
+  }));
+  $('btnSaveFb').addEventListener('click', async () => {
+    const body = {comentario: $('fComentario').value, titulo: $('fTitulo').value, calificacion: $('fCal').value};
+    try { await api('PUT', '/api/admin/feedback/' + $('fId').value, body); done(); } catch (e) { showErr('fbErr', e.message); }
+  });
+  document.querySelectorAll('.js-del-fb').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')) return;
+    try { await api('DELETE', '/api/admin/feedback/' + b.dataset.id); done(); } catch (e) { pageErr(e.message); }
+  }));
+  </script>
+</body>
+</html>

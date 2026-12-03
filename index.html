@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CECytoVial: plataforma educativa de cultura y seguridad vial para Villa Victoria, Estado de México.">
+  <meta name="theme-color" content="#05270B">
+  <title>CECytoVial | La seguridad vial comienza contigo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/chatbot.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  
+  <!-- Encabezado y navegación principal del sitio. -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark container" aria-label="Navegación principal">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" aria-label="CECytoVial, ir al inicio">
+        <span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span>
+        <span><strong>CECytoVial</strong><small class="d-block">CECyTEM · Villa Victoria</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proposito">Propósito</a></li>
+          <li class="nav-item"><a class="nav-link" href="#senales">Señales</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reglamento">Reglamento</a></li>
+          <li class="nav-item"><a class="nav-link" href="#semaforos">Semáforos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#multas">Multas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seguridad">Seguridad</a></li>
+          <li class="nav-item"><a class="nav-link" href="#emergencias">Emergencias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#asistente">Asistente</a></li>
+          <li class="nav-item"><a class="nav-link" href="#estadisticas">Estadísticas</a></li>
+          <li class="nav-item"><a class="nav-link" href="#opiniones">Opiniones</a></li>
+          <li class="nav-item"><a class="nav-link" href="#integrantes">Integrantes</a></li>
+          <li class="nav-item ms-lg-2"><button type="button" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#accountModal"><i class="bi bi-person-circle"></i> Mi cuenta</button></li>
+          <li class="nav-item ms-lg-2"><form method="post" action="/logout" class="m-0"><button type="submit" class="btn btn-sm btn-outline-light">Cerrar sesión</button></form></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- Presentación inicial del proyecto y acceso a sus contenidos. -->
+    <section id="inicio" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i class="bi bi-shield-check"></i> Cultura vial · Comunidad segura</span>
+          <h1>La seguridad vial <span>comienza contigo.</span></h1>
+          <p class="hero-lead">Aprende a compartir la vía con respeto, reconoce las señales y toma decisiones que protejan tu vida y la de los demás.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-primary-custom btn-lg" href="#proposito">Explorar educación vial <i class="bi bi-arrow-right"></i></a>
+            <a class="btn btn-outline-custom btn-lg" href="#senales">Consultar señales</a>
+          </div>
+          <div class="hero-note"><i class="bi bi-geo-alt-fill"></i> Un proyecto educativo para Villa Victoria, Estado de México</div>
+        </div>
+        <div class="hero-visual" aria-label="Ilustración decorativa de una vía segura">
+          <div class="sun"></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <div class="road"><span class="road-line"></span></div>
+          <div class="sign-post"><div class="sign-octagon">ALTO</div><span></span></div>
+          <div class="hero-leaf leaf-one"><i class="bi bi-tree-fill"></i></div>
+          <div class="hero-leaf leaf-two"><i class="bi bi-bicycle"></i></div>
+          <div class="visual-caption"><i class="bi bi-heart-fill"></i> En la vía, cada decisión cuenta</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resumen visual de datos destacados del proyecto. -->
+    <section class="stats-strip">
+      <div class="container stats-grid">
+        <div><strong id="statSigns">28</strong><span>señales educativas</span></div>
+        <div><strong id="statFaq">50</strong><span>preguntas frecuentes</span></div>
+        <div><strong>10+</strong><span>hábitos de prevención</span></div>
+        <div><strong>911</strong><span>emergencias nacionales</span></div>
+      </div>
+    </section>
+
+    <!-- Misión, visión y objetivos educativos. -->
+    <section id="proposito" class="section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">¿Por qué CECytoVial?</span>
+          <h2>Aprender hoy para cuidarnos <span>todos los días.</span></h2>
+          <p>La educación vial ayuda a prevenir riesgos y a construir espacios públicos más respetuosos.</p>
+        </div>
+        <div class="purpose-grid">
+          <article class="info-card mission-card">
+            <div class="icon-bubble"><i class="bi bi-bullseye"></i></div>
+            <h3>Nuestra misión</h3>
+            <p>Promover una cultura vial responsable mediante información accesible y herramientas educativas que ayuden a prevenir accidentes y mejorar la convivencia en las vías públicas.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon-bubble blue"><i class="bi bi-eye"></i></div>
+            <h3>Nuestra visión</h3>
+            <p>Contribuir a que Villa Victoria sea un municipio con mayor conciencia vial, respeto mutuo y participación ciudadana.</p>
+          </article>
+          <article class="info-card goals-card">
+            <div class="icon-bubble lime"><i class="bi bi-signpost-2"></i></div>
+            <h3>Objetivos</h3>
+            <ul>
+              <li>Comprender las señales y normas de circulación.</li>
+              <li>Fomentar el equipo de protección y la prevención.</li>
+              <li>Promover la responsabilidad de peatones y conductores.</li>
+              <li>Facilitar recursos de emergencia y propuestas locales.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="callout">
+          <i class="bi bi-lightbulb"></i>
+          <div>
+            <strong>La seguridad vial es una responsabilidad compartida.</strong>
+            <p>Respetar los señalamientos, mantener la atención y actuar con cortesía puede reducir situaciones de riesgo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de señales con búsqueda, filtros y ventana de detalles. -->
+    <section id="senales" class="section-pad section-tint">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Reconoce y respeta</span>
+          <h2>Catálogo de <span>señalamiento vial</span></h2>
+          <p>Busca por nombre o filtra por categoría para conocer su significado y la conducta recomendada.</p>
+        </div>
+        <div class="filter-bar">
+          <label class="search-field">
+            <i class="bi bi-search"></i>
+            <span class="visually-hidden">Buscar señal</span>
+            <input id="signSearch" type="search" placeholder="Buscar señal, por ejemplo: zona escolar" autocomplete="off">
+          </label>
+          <label class="visually-hidden" for="signCategory">Categoría</label>
+          <select id="signCategory" class="form-select">
+            <option value="todas">Todas las categorías</option>
+            <option value="restrictiva">Restrictivas</option>
+            <option value="preventiva">Preventivas</option>
+            <option value="informativa">Informativas</option>
+          </select>
+          <button id="resetSigns" class="btn btn-outline-custom">Restablecer</button>
+        </div>
+        <p id="signCount" class="results-count" aria-live="polite"></p>
+        <div id="signGrid" class="sign-grid"></div>
+        <div id="noSigns" class="empty-state d-none">
+          <i class="bi bi-search"></i>
+          <p>No encontramos señales con esos criterios. Prueba otra palabra o restablece los filtros.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reglas de tránsito y escenarios de práctica. -->
+    <section id="reglamento" class="section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Convivencia en el camino</span>
+          <h2>Reglamento vial: <span>lo esencial</span></h2>
+          <p>Recomendaciones educativas generales. Consulta siempre la normativa oficial vigente aplicable a tu ubicación.</p>
+        </div>
+        <div id="rulesGrid" class="rules-grid"></div>
+        <div class="scenario-card">
+          <div>
+            <span class="eyebrow">Ponlo en práctica</span>
+            <h3>¿Qué harías en esta situación?</h3>
+            <p id="scenarioText">Te acercas a un cruce peatonal y una persona espera para cruzar. ¿Qué debes hacer?</p>
+            <div id="scenarioOptions" class="scenario-options"></div>
+            <p id="scenarioFeedback" class="scenario-feedback" aria-live="polite"></p>
+            <button id="nextScenario" class="btn btn-primary-custom">Siguiente situación <i class="bi bi-arrow-right"></i></button>
+          </div>
+          <div class="scenario-art">
+            <i class="bi bi-person-walking"></i>
+            <i class="bi bi-car-front-fill"></i>
+            <span>Pausa · Observa · Decide</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Explicación interactiva de las luces del semáforo. -->
+    <section id="semaforos" class="section-pad section-dark">
+      <div class="container">
+        <div class="section-heading light">
+          <span class="eyebrow">Señales luminosas</span>
+          <h2>El semáforo te <span>orienta</span></h2>
+          <p>Selecciona una luz para conocer su significado y la conducta esperada.</p>
+        </div>
+        <div class="traffic-light-layout">
+          <div class="traffic-light" role="group" aria-label="Semáforo interactivo">
+            <button class="light-button red-light" data-light="rojo" aria-label="Consultar luz roja"><span></span></button>
+            <button class="light-button yellow-light" data-light="amarillo" aria-label="Consultar luz amarilla"><span></span></button>
+            <button class="light-button green-light" data-light="verde" aria-label="Consultar luz verde"><span></span></button>
+          </div>
+          <article class="light-explanation">
+            <span id="lightTag" class="light-tag">Selecciona una luz</span>
+            <h3 id="lightTitle">¿Qué indica el semáforo?</h3>
+            <p id="lightDescription">Cada color comunica una instrucción distinta. Conócela antes de actuar.</p>
+            <div class="safety-tip">
+              <i class="bi bi-shield-check"></i>
+              <span id="lightAction">Nunca arriesgues tu seguridad por ganar unos segundos.</span>
+            </div>
+          </article>
+        </div>
+        <div class="signal-notes">
+          <div>
+            <i class="bi bi-arrow-left-right"></i>
+            <strong>Flechas direccionales</strong>
+            <p>Indican movimientos permitidos según la señalización.</p>
+          </div>
+          <div>
+            <i class="bi bi-person-walking"></i>
+            <strong>Semáforo peatonal</strong>
+            <p>Respeta las indicaciones para cruzar y verifica el tránsito.</p>
+          </div>
+          <div>
+            <i class="bi bi-exclamation-triangle"></i>
+            <strong>Luz intermitente</strong>
+            <p>Reduce la velocidad y extrema la precaución; obedece las señales del cruce.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Información orientativa sobre infracciones y sanciones. -->
+    <section id="multas" class="section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Responsabilidad y consecuencias</span>
+          <h2>Multas e <span>infracciones</span></h2>
+          <p>Las sanciones dependen de la disposición aplicable y de las circunstancias de cada caso.</p>
+        </div>
+        <div class="alert alert-warning official-warning">
+          <i class="bi bi-info-circle-fill"></i> Esta sección tiene fines educativos y no sustituye la consulta de las disposiciones oficiales vigentes.
+        </div>
+        <div class="fine-grid" id="fineGrid"></div>
+      </div>
+    </section>
+
+    <!-- Consejos de seguridad y lista de revisión del vehículo. -->
+    <section id="seguridad" class="section-pad section-tint">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Antes de cada viaje</span>
+          <h2>Tu vehículo, <span>tu responsabilidad</span></h2>
+          <p>Una inspección breve ayuda a detectar problemas antes de salir.</p>
+        </div>
+        <div id="safetyCards" class="safety-grid"></div>
+        <div class="checklist-panel">
+          <div class="checklist-heading">
+            <div>
+              <span class="eyebrow">Lista preventiva</span>
+              <h3>Revisión antes de salir</h3>
+              <p>Marca los elementos que ya verificaste. Tu avance se guarda únicamente en este navegador.</p>
+            </div>
+            <span id="checkProgress" class="progress-pill">0 de 10</span>
+          </div>
+          <div id="vehicleChecklist" class="vehicle-checklist"></div>
+          <div class="checklist-bottom">
+            <div class="progress" role="progressbar" aria-label="Avance de inspección" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="checkProgressBar">
+              <div class="progress-bar" id="checkProgressFill"></div>
+            </div>
+            <button id="resetChecklist" class="btn btn-outline-custom">Restablecer lista</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contactos y opciones para solicitar ayuda. -->
+    <section id="emergencias" class="section-pad emergency-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">En caso de emergencia</span>
+          <h2>Ten a la mano los <span>contactos útiles</span></h2>
+          <p>Si existe peligro inmediato, aléjate de la zona de riesgo y llama al servicio correspondiente.</p>
+        </div>
+        <div class="emergency-callout">
+          <i class="bi bi-telephone-inbound-fill"></i>
+          <div>
+            <strong>Emergencias en México: 911</strong>
+            <p>Utiliza este número ante una emergencia real. No realices llamadas de prueba.</p>
+          </div>
+          <a href="tel:911" class="btn btn-light">Llamar al 911</a>
+        </div>
+        <div id="emergencyGrid" class="emergency-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interfaz del asistente educativo y sus mensajes. -->
+    <section id="asistente" class="section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Aprende preguntando</span>
+          <h2>Asistente virtual <span>CECytoVial</span></h2>
+          <p>Consulta el banco educativo de preguntas frecuentes. Si no hay una coincidencia, podrás abrir una IA externa.</p>
+        </div>
+        <div class="chat-layout">
+          <aside class="chat-aside">
+            <div class="chat-avatar"><i class="bi bi-chat-heart-fill"></i></div>
+            <h3>¿En qué te ayudo?</h3>
+            <p>Respuestas educativas sobre señales, semáforos, reglamento y prevención vial.</p>
+            <div class="chat-disclaimer"><i class="bi bi-info-circle"></i> No sustituye orientación oficial ni servicios de emergencia.</div>
+            <button id="clearChat" class="btn btn-outline-custom w-100"><i class="bi bi-trash3"></i> Limpiar conversación</button>
+          </aside>
+          <div class="chat-panel">
+            <div class="chat-top">
+              <div>
+                <strong>Asistente vial</strong>
+                <small><span class="status-dot"></span> Banco local de preguntas</small>
+              </div>
+              <i class="bi bi-three-dots"></i>
+            </div>
+            <div class="suggested-questions">
+              <span>Preguntas sugeridas</span>
+              <div id="suggestedQuestions"></div>
+            </div>
+            <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+              <div class="message bot-message">
+                <span class="message-avatar"><i class="bi bi-robot"></i></span>
+                <div class="message-content">¡Hola! Soy el asistente educativo de CECytoVial. Escribe una pregunta o selecciona una sugerencia para comenzar.</div>
+              </div>
+            </div>
+            <form id="chatForm" class="chat-input-row">
+              <label class="visually-hidden" for="chatInput">Escribe tu pregunta</label>
+              <input id="chatInput" type="text" maxlength="300" placeholder="Escribe tu duda sobre seguridad vial…" required>
+              <button type="submit" aria-label="Enviar pregunta"><i class="bi bi-send-fill"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MÓDULO DE ESTADÍSTICA E IMPACTO
+         Faltas viales e incidentes en el municipio de Villa Victoria.
+         ⚠ Los datos de este módulo son HIPOTÉTICOS (ilustrativos) y viven en el
+         objeto SV_DATA del <script> al final de este archivo. Para usar cifras
+         oficiales, edita únicamente ese objeto (años, tipos, zonas e incidentes).
+         Gráficas: Chart.js (CDN). Si el CDN no carga, la tabla sigue visible.
+         ============================================================ -->
+    <section id="estadisticas" class="section-pad">
+      <style>
+        /* Estilos propios del módulo; usan la paleta existente del sitio. */
+        #estadisticas .sv-kpi{background:#fff;border:1px solid #dce8d8;border-radius:18px;padding:1.1rem 1.2rem;height:100%;box-shadow:0 8px 28px #05270b0d}
+        #estadisticas .sv-kpi .sv-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;color:#fff;margin-bottom:.6rem}
+        #estadisticas .sv-kpi .sv-num{font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;color:#05270B;line-height:1.1}
+        #estadisticas .sv-kpi small{color:#5b6b58}
+        #estadisticas .sv-card{background:#fff;border:1px solid #dce8d8;border-radius:20px;padding:1.2rem;height:100%;box-shadow:0 8px 28px #05270b0d}
+        #estadisticas .sv-card h3{font-size:1.05rem;color:#05270B;margin-bottom:.2rem}
+        #estadisticas .sv-card .sv-sub{font-size:.85rem;color:#5b6b58;margin-bottom:.8rem}
+        #estadisticas .sv-chart{position:relative;height:300px}
+        #estadisticas .sv-chart.sv-tall{height:340px}
+        #estadisticas .sv-notice{background:#fff8e1;border:1px solid #f1dc9a;color:#6b5400;border-radius:12px;padding:.7rem 1rem;font-size:.9rem}
+        #estadisticas .sv-up{color:#a33a2e;font-weight:700}#estadisticas .sv-down{color:#2F5C1A;font-weight:700}
+        #estadisticas .sv-table th{background:#05270B;color:#fff;white-space:nowrap;font-weight:600}
+        #estadisticas .sv-fallback{display:none}
+      </style>
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Estadística e impacto</span>
+          <h2>Faltas viales e incidentes en <span>Villa Victoria</span></h2>
+          <p>Panorama histórico de infracciones, tipos de faltas más comunes y zonas con mayor incidencia.</p>
+        </div>
+
+        <p class="sv-notice mb-4" role="note"><i class="bi bi-info-circle-fill"></i>
+          <strong>Datos hipotéticos con fines educativos.</strong> Las cifras de este módulo son ilustrativas y no corresponden a registros oficiales del municipio. Antes de presentarlas como reales, sustitúyelas por datos de una fuente oficial.</p>
+
+        <!-- Filtro de año -->
+        <div class="row g-3 align-items-end mb-3">
+          <div class="col-sm-6 col-md-4 col-lg-3">
+            <label for="svYear" class="form-label fw-bold">Año a consultar</label>
+            <select id="svYear" class="form-select"></select>
+          </div>
+        </div>
+
+        <!-- Indicadores principales -->
+        <div class="row g-3 mb-4" id="svKpis">
+          <div class="col-6 col-lg-3"><div class="sv-kpi"><div class="sv-icon" style="background:#2F5C1A"><i class="bi bi-file-earmark-text"></i></div><div class="sv-num" id="svKpiFaltas">–</div><small>Faltas viales del año</small></div></div>
+          <div class="col-6 col-lg-3"><div class="sv-kpi"><div class="sv-icon" style="background:#29789E"><i class="bi bi-exclamation-triangle"></i></div><div class="sv-num" id="svKpiInc">–</div><small>Incidentes viales del año</small></div></div>
+          <div class="col-6 col-lg-3"><div class="sv-kpi"><div class="sv-icon" style="background:#123A5E"><i class="bi bi-graph-up-arrow"></i></div><div class="sv-num" id="svKpiVar">–</div><small id="svKpiVarLabel">Variación de faltas vs. año anterior</small></div></div>
+          <div class="col-6 col-lg-3"><div class="sv-kpi"><div class="sv-icon" style="background:#8AB640"><i class="bi bi-speedometer2"></i></div><div class="sv-num" id="svKpiTop" style="font-size:1.25rem">–</div><small>Falta más frecuente del año</small></div></div>
+        </div>
+
+        <!-- Gráficas -->
+        <div class="row g-3 mb-4">
+          <div class="col-lg-7">
+            <div class="sv-card">
+              <h3>Volumen histórico por año</h3>
+              <p class="sv-sub">Faltas viales e incidentes registrados, 2021–2025.</p>
+              <div class="sv-chart sv-tall"><canvas id="svChartYears" role="img" aria-label="Gráfica de barras: faltas viales e incidentes por año"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="sv-card">
+              <h3>Tipos de faltas más comunes</h3>
+              <p class="sv-sub" id="svTypesSub">Distribución del año seleccionado.</p>
+              <div class="sv-chart sv-tall"><canvas id="svChartTypes" role="img" aria-label="Gráfica de dona: distribución de tipos de faltas viales"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="sv-card">
+              <h3>Faltas por zona principal</h3>
+              <p class="sv-sub" id="svZonesSub">Distribución del año seleccionado.</p>
+              <div class="sv-chart"><canvas id="svChartZones" role="img" aria-label="Gráfica de barras horizontales: faltas viales por zona de Villa Victoria"></canvas></div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="sv-card">
+              <h3>Incidentes por tipo</h3>
+              <p class="sv-sub" id="svIncSub">Año seleccionado.</p>
+              <div class="sv-chart"><canvas id="svChartInc" role="img" aria-label="Gráfica de barras: incidentes viales por tipo"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <p class="sv-fallback sv-notice mb-4" id="svNoChart" role="status">No se pudieron cargar las gráficas (revisa tu conexión). Los datos siguen disponibles en la tabla.</p>
+
+        <!-- Tabla resumen (también sirve como alternativa accesible a las gráficas) -->
+        <div class="sv-card">
+          <h3>Resumen histórico</h3>
+          <p class="sv-sub">Totales por año y variación respecto al año anterior.</p>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle sv-table mb-0">
+              <caption class="visually-hidden">Faltas viales e incidentes por año en Villa Victoria (datos hipotéticos)</caption>
+              <thead><tr><th scope="col">Año</th><th scope="col" class="text-end">Faltas viales</th><th scope="col" class="text-end">Variación</th><th scope="col" class="text-end">Incidentes</th><th scope="col">Falta más frecuente</th></tr></thead>
+              <tbody id="svTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formularios de opinión y propuestas de la ciudadanía. -->
+    <section id="opiniones" class="section-pad section-tint">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Tu voz mejora la comunidad</span>
+          <h2>Participación <span>ciudadana</span></h2>
+          <p>Comparte una propuesta educativa para mejorar la movilidad de tu zona.</p>
+        </div>
+        <div class="feedback-layout">
+          <form id="citizenForm" class="form-card">
+            <h3><i class="bi bi-megaphone"></i> Proponer una mejora</h3>
+            <p class="form-hint">Los campos marcados con * son obligatorios.</p>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="citizenName" class="form-label">Nombre o seudónimo (opcional)</label>
+                <input id="citizenName" name="name" class="form-control" maxlength="60" placeholder="¿Cómo te llamamos?">
+              </div>
+              <div class="col-md-6">
+                <label for="citizenCategory" class="form-label">Categoría *</label>
+                <select id="citizenCategory" name="category" class="form-select" required>
+                  <option value="">Selecciona una categoría</option>
+                  <option>Señalización</option>
+                  <option>Calles y cruces</option>
+                  <option>Transporte</option>
+                  <option>Seguridad escolar</option>
+                  <option>Accesibilidad</option>
+                  <option>Otra propuesta</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="citizenZone" class="form-label">Zona o ubicación (opcional)</label>
+                <input id="citizenZone" name="zone" class="form-control" maxlength="100" placeholder="Ej. cerca de una escuela (sin datos personales)">
+              </div>
+              <div class="col-12">
+                <label for="citizenTitle" class="form-label">Título de la propuesta *</label>
+                <input id="citizenTitle" name="title" class="form-control" maxlength="90" required placeholder="Resume tu propuesta">
+              </div>
+              <div class="col-12">
+                <label for="citizenDescription" class="form-label">Descripción *</label>
+                <textarea id="citizenDescription" name="description" class="form-control" rows="4" maxlength="600" required placeholder="Explica qué podría mejorar (máximo 600 caracteres)"></textarea>
+                <div class="char-counter"><span id="citizenCharCount">0</span>/600</div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input id="citizenPrivacy" class="form-check-input" type="checkbox" required>
+                  <label for="citizenPrivacy" class="form-check-label">Acepto el aviso de privacidad educativo y entiendo que esta propuesta se guarda en esta pagina web. *</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <label for="citizenWebsite" class="visually-hidden">Deja este campo vacío</label>
+                <input id="citizenWebsite" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button class="btn btn-primary-custom" type="submit">Guardar propuesta <i class="bi bi-arrow-up-right"></i></button>
+                <p id="citizenStatus" class="form-status" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+
+          <form id="siteFeedbackForm" class="form-card">
+            <h3><i class="bi bi-chat-square-heart"></i> Evalúa la plataforma</h3>
+            <p class="form-hint">Tu opinión nos ayuda a mejorar la experiencia educativa.</p>
+            <label class="form-label">Calificación *</label>
+            <div id="ratingControl" class="rating-control" role="radiogroup" aria-label="Calificación de una a cinco estrellas">
+              <button type="button" data-rating="1" aria-label="1 estrella" aria-checked="false" role="radio">★</button>
+              <button type="button" data-rating="2" aria-label="2 estrellas" aria-checked="false" role="radio">★</button>
+              <button type="button" data-rating="3" aria-label="3 estrellas" aria-checked="false" role="radio">★</button>
+              <button type="button" data-rating="4" aria-label="4 estrellas" aria-checked="false" role="radio">★</button>
+              <button type="button" data-rating="5" aria-label="5 estrellas" aria-checked="false" role="radio">★</button>
+              <span id="ratingLabel">Sin calificar</span>
+            </div>
+            <input id="siteRating" type="hidden" value="">
+            <div class="mt-3">
+              <label for="siteCategory" class="form-label">Categoría *</label>
+              <select id="siteCategory" class="form-select" required>
+                <option value="">Selecciona</option>
+                <option>Diseño y accesibilidad</option>
+                <option>Contenido educativo</option>
+                <option>Funcionamiento</option>
+                <option>Otra sugerencia</option>
+              </select>
+            </div>
+            <div class="mt-3">
+              <label for="siteComment" class="form-label">Comentario *</label>
+              <textarea id="siteComment" class="form-control" rows="4" maxlength="500" required placeholder="¿Qué te gustó o qué mejorarías?"></textarea>
+            </div>
+            <div class="mt-3">
+              <label for="siteName" class="form-label">Nombre (opcional)</label>
+              <input id="siteName" class="form-control" maxlength="60" placeholder="Nombre o seudónimo">
+            </div>
+            <button class="btn btn-primary-custom mt-3" type="submit">Guardar opinión <i class="bi bi-check2-circle"></i></button>
+            <p id="siteFeedbackStatus" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="saved-feedback">
+          <div>
+            <h3>Mis registros guardados</h3>
+            <p>Tus propuestas y opiniones se guardan en tu cuenta.</p>
+          </div>
+          <button id="clearFeedback" class="btn btn-outline-custom">Borrar mis registros</button>
+        </div>
+        <div id="feedbackList" class="feedback-list"></div>
+      </div>
+    </section>
+
+    <section id="integrantes" class="section-pad">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Hecho para aprender y compartir</span>
+          <h2>Equipo <span>CECytoVial</span></h2>
+          <p>Proyecto académico del CECyTEM Plantel Villa Victoria.</p>
+        </div>
+        <div class="team-placeholder">
+          <div class="team-icon"><i class="bi bi-people-fill"></i></div>
+          <div>
+            <h3>Estudiantes desarrolladores</h3>
+          </div>
+        </div>
+        <div class="team-grid">
+          <article class="team-card">
+            <img
+            class="team-photo"
+            src="assets/img/imagen1.jpeg"
+            alt="Fotografía de Danna Paola Velazquez Iniesta">
+            <h3>Danna Paola Velazquez Iniesta</h3>
+            <p>Desarrollo web</p>
+          </article> 
+          <article class="team-card">
+            <img
+            class="team-photo"
+            src="assets/img/imagen2.jpeg"
+            alt="Fotografía de Carmen Aurora Flores Gonzalez">
+            <h3>Carmen Aurora Flores Gonzalez</h3>
+            <p>Diseño e interfaz</p>
+          </article>
+          <article class="team-card">
+            <img
+            class="team-photo"
+            src="assets/img/imagen3.jpeg"
+            alt="Fotografía de Andrea Roxxana Carmona de los Santos">
+            <h3>Andrea Roxxana Carmona de los Santos</h3>
+            <p>Desarrollo web</p>
+          </article>
+          <article class="team-card">
+            <img
+            class="team-photo"
+            src="assets/img/imagen4.jpeg"
+            alt="Fotografía de Maria Jose Gomora Ruiz">
+            <h3>Maria Jose Gomora Ruiz</h3>
+            <p>Investigación y contenido</p>
+          </article>
+          <article class="team-card">
+            <img
+            class="team-photo"
+            src="assets/img/imagen5.jpeg"
+            alt="Fotografía de Ian Yael Franco Gaspar">
+            <h3>Ian Yael Franco Gaspar</h3>
+            <p>Diseño e interfaz</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página: equipo, enlaces y avisos del proyecto. -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="navbar-brand d-inline-flex align-items-center gap-2" href="#inicio">
+          <span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span>
+          <span><strong>CECytoVial</strong><small class="d-block">CECyTEM · Villa Victoria</small></span>
+        </a>
+        <p>La seguridad vial comienza contigo. Aprende, previene y comparte el camino.</p>
+      </div>
+      <div>
+        <h3>Explora</h3>
+        <a href="#proposito">Propósito</a>
+        <a href="#senales">Señalamiento vial</a>
+        <a href="#reglamento">Reglamento</a>
+        <a href="#seguridad">Seguridad vehicular</a>
+      </div>
+      <div>
+        <h3>Información</h3>
+        <a href="#emergencias">Emergencias</a>
+        <a href="#asistente">Asistente virtual</a>
+        <a href="#opiniones">Opiniones ciudadanas</a>
+        <a href="#integrantes">Integrantes</a>
+      </div>
+      <div class="footer-disclaimer">
+        <i class="bi bi-shield-check"></i>
+        <p>Contenido con fines educativos. Verifica las disposiciones oficiales vigentes. No sustituye asesoría legal, atención de emergencia ni canales oficiales de denuncia.</p>
+      </div>
+    </div>
+    <div class="container footer-sources">
+      <h3>Fuentes oficiales de consulta</h3>
+      <a href="https://legislacion.edomex.gob.mx/sites/legislacion.edomex.gob.mx/files/files/pdf/rgl/vig/rglvig079.pdf" target="_blank" rel="noopener noreferrer">Reglamento de Tránsito del Estado de México (PDF oficial)</a>
+      <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5702233" target="_blank" rel="noopener noreferrer">NOM-034-SCT2/SEDATU-2022: señalización y dispositivos viales</a>
+      <a href="https://www.gob.mx/911/articulos/que-es-el-911emergencias" target="_blank" rel="noopener noreferrer">Información oficial sobre el número nacional 911</a>
+      <p>Las fuentes pueden actualizarse; confirma siempre la versión vigente antes de tomar decisiones administrativas o legales.</p>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="currentYear"></span> CECytoVial · Proyecto educativo</span>
+      <span>Desarrollado con responsabilidad ciudadana <i class="bi bi-heart-fill"></i></span>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Volver al inicio" title="Volver al inicio"><i class="bi bi-arrow-up"></i></button>
+
+  <div class="modal fade" id="signModal" tabindex="-1" aria-labelledby="signModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content sign-modal-content">
+        <div class="modal-header">
+          <span id="modalSignSymbol" class="modal-sign-symbol">!</span>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <span id="modalSignCategory" class="eyebrow"></span>
+          <h2 id="signModalTitle"></h2>
+          <p id="modalSignDescription"></p>
+          <div class="modal-detail">
+            <strong>¿Qué significa?</strong>
+            <p id="modalSignMeaning"></p>
+          </div>
+          <div class="modal-detail">
+            <strong>Conducta recomendada</strong>
+            <p id="modalSignBehavior"></p>
+          </div>
+          <div class="modal-detail risk-detail">
+            <strong>Riesgo que ayuda a prevenir</strong>
+            <p id="modalSignRisk"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script async src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Modal «Mi cuenta»: ver / actualizar / eliminar la propia cuenta -->
+  <div class="modal fade" id="accountModal" tabindex="-1" aria-labelledby="accountTitle" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="accountTitle">Mi cuenta</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <p class="small text-muted mb-3">Cuenta creada el <span id="accFecha">–</span></p>
+        <div class="mb-3"><label class="form-label" for="accNombre">Nombre</label><input class="form-control" id="accNombre" maxlength="100"></div>
+        <div class="mb-3"><label class="form-label" for="accCorreo">Correo</label><input class="form-control" id="accCorreo" readonly></div>
+        <p class="fw-bold mb-2">Cambiar contraseña (opcional)</p>
+        <div class="mb-2"><input class="form-control" id="accPassActual" type="password" placeholder="Contraseña actual" autocomplete="current-password" aria-label="Contraseña actual"></div>
+        <div class="mb-2"><input class="form-control" id="accPassNueva" type="password" placeholder="Contraseña nueva (mín. 10 caracteres)" autocomplete="new-password" aria-label="Contraseña nueva"></div>
+        <button type="button" class="btn btn-primary-custom" id="accSave">Guardar cambios</button>
+        <p id="accMsg" class="small fw-bold mt-2" aria-live="polite"></p>
+        <hr>
+        <div id="accDelBox">
+          <p class="fw-bold text-danger mb-2">Eliminar mi cuenta</p>
+          <p class="small text-muted">Se borrarán tu cuenta y todas tus propuestas y opiniones.</p>
+          <div class="mb-2"><input class="form-control" id="accDelPass" type="password" placeholder="Tu contraseña para confirmar" autocomplete="current-password" aria-label="Contraseña para confirmar"></div>
+          <button type="button" class="btn btn-outline-danger" id="accDelete">Eliminar mi cuenta</button>
+          <p id="accDelMsg" class="small fw-bold mt-2" aria-live="polite"></p>
+        </div>
+      </div>
+    </div></div>
+  </div>
+
+  <script src="js/app.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <!-- Chart.js (CDN) para el módulo de Estadística e Impacto -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script>
+  /* ---- Módulo de Estadística e Impacto · Villa Victoria ----
+     DATOS HIPOTÉTICOS con fines ilustrativos. Para usar cifras oficiales edita solo SV_DATA. */
+  const SV_DATA = {
+    years: [2021, 2022, 2023, 2024, 2025],
+    // Faltas viales por tipo; cada fila = un año (mismo orden que "years").
+    faltaTypes: ['Exceso de velocidad', 'No usar cinturón', 'Pasarse el semáforo en rojo', 'Uso de celular al conducir', 'Estacionamiento prohibido', 'Sin casco (motocicletas)'],
+    faltas: [
+      [118, 96, 61, 38, 72, 27],
+      [131, 104, 70, 47, 78, 35],
+      [149, 112, 79, 58, 81, 44],
+      [141, 98, 74, 63, 76, 49],
+      [128, 87, 66, 61, 69, 52]
+    ],
+    // Faltas por zona principal; cada fila suma el total de faltas de ese año.
+    zones: ['Centro de la cabecera', 'Carretera principal', 'Zonas escolares', 'Zona de la presa', 'Comunidades rurales', 'Accesos a la cabecera'],
+    faltasZona: [
+      [128, 103, 54, 45, 41, 41],
+      [144, 116, 60, 51, 47, 47],
+      [162, 131, 68, 58, 52, 52],
+      [156, 125, 65, 55, 50, 50],
+      [144, 116, 60, 51, 46, 46]
+    ],
+    // Incidentes por tipo; cada fila = un año.
+    incTypes: ['Choques', 'Atropellamientos', 'Derrapes y volcaduras', 'Otros'],
+    incidentes: [
+      [58, 9, 14, 11],
+      [64, 11, 16, 13],
+      [71, 13, 19, 15],
+      [66, 10, 17, 14],
+      [59, 8, 15, 12]
+    ]
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    const $ = id => document.getElementById(id);
+    if (!$('svYear')) return;
+    const D = SV_DATA, N = D.years.length;
+    const totF = D.faltas.map(sum), totI = D.incidentes.map(sum);
+    const topOf = i => D.faltaTypes[D.faltas[i].indexOf(Math.max(...D.faltas[i]))];
+    const pct = i => i === 0 ? null : (totF[i] - totF[i - 1]) / totF[i - 1] * 100;
+    const fmt = n => n.toLocaleString('es-MX');
+    const COLORS = ['#2F5C1A', '#29789E', '#8AB640', '#46C6E5', '#123A5E', '#05270B'];
+
+    // Selector de año (por defecto, el más reciente).
+    D.years.forEach((y, i) => $('svYear').append(new Option(y, i)));
+    $('svYear').value = String(N - 1);
+
+    // Tabla resumen.
+    const tbody = $('svTableBody');
+    D.years.forEach((y, i) => {
+      const tr = document.createElement('tr'), p = pct(i);
+      const cells = [y, fmt(totF[i]), p === null ? '—' : `${p > 0 ? '▲ +' : '▼ '}${p.toFixed(1)}%`, fmt(totI[i]), topOf(i)];
+      cells.forEach((v, c) => {
+        const td = document.createElement('td'); td.textContent = v;
+        if (c === 0) td.className = 'fw-bold';
+        if (c === 1 || c === 2 || c === 3) td.classList.add('text-end');
+        if (c === 2 && p !== null) td.classList.add(p > 0 ? 'sv-up' : 'sv-down');
+        tr.append(td);
+      });
+      tbody.append(tr);
+    });
+
+    // Si Chart.js no cargó, se muestra un aviso y se conserva la tabla.
+    if (typeof Chart === 'undefined') { $('svNoChart').style.display = 'block'; updateKpis(N - 1); $('svYear').addEventListener('change', () => updateKpis(+$('svYear').value)); return; }
+    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+    Chart.defaults.color = '#35452f';
+
+    // Gráfica 1: volumen histórico (no cambia con el filtro).
+    new Chart($('svChartYears'), {
+      type: 'bar',
+      data: { labels: D.years, datasets: [
+        { label: 'Faltas viales', data: totF, backgroundColor: '#2F5C1A', borderRadius: 6 },
+        { label: 'Incidentes', data: totI, backgroundColor: '#46C6E5', borderRadius: 6 }
+      ] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, grid: { color: '#e8efe5' } }, x: { grid: { display: false } } } }
+    });
+    // Gráfica 2: tipos de faltas (dona).
+    const cTypes = new Chart($('svChartTypes'), {
+      type: 'doughnut',
+      data: { labels: D.faltaTypes, datasets: [{ data: [], backgroundColor: ['#2F5C1A', '#29789E', '#8AB640', '#46C6E5', '#123A5E', '#a33a2e'], borderColor: '#fff', borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } } }
+    });
+    // Gráfica 3: zonas (barras horizontales).
+    const cZones = new Chart($('svChartZones'), {
+      type: 'bar',
+      data: { labels: D.zones, datasets: [{ label: 'Faltas viales', data: [], backgroundColor: '#29789E', borderRadius: 6 }] },
+      options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, grid: { color: '#e8efe5' } }, y: { grid: { display: false } } } }
+    });
+    // Gráfica 4: incidentes por tipo.
+    const cInc = new Chart($('svChartInc'), {
+      type: 'bar',
+      data: { labels: D.incTypes, datasets: [{ label: 'Incidentes', data: [], backgroundColor: ['#123A5E', '#a33a2e', '#8AB640', '#46C6E5'], borderRadius: 6 }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: '#e8efe5' } }, x: { grid: { display: false } } } }
+    });
+
+    // Actualiza indicadores y gráficas dependientes del año elegido.
+    function updateKpis(i) {
+      const p = pct(i);
+      $('svKpiFaltas').textContent = fmt(totF[i]);
+      $('svKpiInc').textContent = fmt(totI[i]);
+      $('svKpiVar').textContent = p === null ? '—' : `${p > 0 ? '+' : ''}${p.toFixed(1)}%`;
+      $('svKpiVarLabel').textContent = p === null ? 'Sin año anterior para comparar' : `Faltas vs. ${D.years[i - 1]}`;
+      $('svKpiTop').textContent = topOf(i);
+    }
+    function update(i) {
+      const y = D.years[i];
+      updateKpis(i);
+      cTypes.data.datasets[0].data = D.faltas[i]; cTypes.update();
+      cZones.data.datasets[0].data = D.faltasZona[i]; cZones.update();
+      cInc.data.datasets[0].data = D.incidentes[i]; cInc.update();
+      $('svTypesSub').textContent = `Distribución de las ${fmt(totF[i])} faltas de ${y}.`;
+      $('svZonesSub').textContent = `Faltas por zona en ${y}.`;
+      $('svIncSub').textContent = `${fmt(totI[i])} incidentes en ${y}.`;
+    }
+    $('svYear').addEventListener('change', e => update(+e.target.value));
+    update(N - 1);
+  });
+  </script>
+</body>
+</html>
