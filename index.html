@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CECytoVial: plataforma educativa de cultura y seguridad vial para Villa Victoria, Estado de México.">
+  <meta name="description" content="CECYTOVIAL: plataforma educativa de cultura y seguridad vial para Villa Victoria, Estado de México.">
   <meta name="theme-color" content="#05270B">
-  <title>CECytoVial | La seguridad vial comienza contigo</title>
+  <title>CECYTOVIAL | La seguridad vial comienza contigo</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/chatbot.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/enhance.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -18,9 +22,9 @@
   <!-- Encabezado y navegación principal del sitio. -->
   <header class="site-header sticky-top">
     <nav class="navbar navbar-expand-lg navbar-dark container" aria-label="Navegación principal">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" aria-label="CECytoVial, ir al inicio">
-        <span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span>
-        <span><strong>CECytoVial</strong><small class="d-block">CECyTEM · Villa Victoria</small></span>
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" aria-label="CECYTOVIAL, ir al inicio">
+        <img class="brand-logo" src="assets/img/brand/cecytem-logo.jpg" alt="Logo de CECYTEM" width="46" height="46">
+        <span><strong class="brand-name">CECYTOVIAL</strong><small class="d-block">CECyTEM · Villa Victoria</small></span>
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Abrir menú">
         <span class="navbar-toggler-icon"></span>
@@ -60,15 +64,14 @@
           </div>
           <div class="hero-note"><i class="bi bi-geo-alt-fill"></i> Un proyecto educativo para Villa Victoria, Estado de México</div>
         </div>
-        <div class="hero-visual" aria-label="Ilustración decorativa de una vía segura">
-          <div class="sun"></div>
-          <div class="hill hill-back"></div>
-          <div class="hill hill-front"></div>
-          <div class="road"><span class="road-line"></span></div>
-          <div class="sign-post"><div class="sign-octagon">ALTO</div><span></span></div>
-          <div class="hero-leaf leaf-one"><i class="bi bi-tree-fill"></i></div>
-          <div class="hero-leaf leaf-two"><i class="bi bi-bicycle"></i></div>
-          <div class="visual-caption"><i class="bi bi-heart-fill"></i> En la vía, cada decisión cuenta</div>
+        <div class="hero-visual hero-photo" role="img" aria-label="Arco de bienvenida de Villa Victoria y Cecito, la mascota oficial de CECYTEM">
+          <img class="hero-bg" src="assets/img/brand/villa-victoria.jpg" alt="" width="480" height="640" fetchpriority="high">
+          <div class="hero-shade"></div>
+          <span class="float-chip chip-a"><i class="bi bi-signpost-split-fill"></i> Señales</span>
+          <span class="float-chip chip-b"><i class="bi bi-person-walking"></i> Peatones</span>
+          <span class="float-chip chip-c"><i class="bi bi-shield-check"></i> Prevención</span>
+          <img class="hero-mascot" src="assets/img/brand/cecito.webp" alt="Cecito, la mascota oficial de CECYTEM, saludando" width="760" height="694">
+          <div class="visual-caption"><i class="bi bi-geo-alt-fill"></i> Bienvenidos a Villa Victoria</div>
         </div>
       </div>
     </section>
@@ -87,7 +90,7 @@
     <section id="proposito" class="section-pad">
       <div class="container">
         <div class="section-heading">
-          <span class="eyebrow">¿Por qué CECytoVial?</span>
+          <span class="eyebrow">¿Por qué CECYTOVIAL?</span>
           <h2>Aprender hoy para cuidarnos <span>todos los días.</span></h2>
           <p>La educación vial ayuda a prevenir riesgos y a construir espacios públicos más respetuosos.</p>
         </div>
@@ -238,6 +241,27 @@
           <i class="bi bi-info-circle-fill"></i> Esta sección tiene fines educativos y no sustituye la consulta de las disposiciones oficiales vigentes.
         </div>
         <div class="fine-grid" id="fineGrid"></div>
+
+        <!-- Cómo se clasifican las multas en este sistema (información general) -->
+        <h3 class="mf-block-title mt-5"><i class="bi bi-info-circle"></i> Tipos de multa y cómo leerlas</h3>
+        <div class="fine-types">
+          <article class="fine-type ft-leve"><h4>Leve</h4><p>Faltas que casi no ponen en riesgo a otras personas, como estacionarse en un lugar prohibido.</p></article>
+          <article class="fine-type ft-media"><h4>Media</h4><p>Faltas que sí pueden causar problemas en la vía, como no usar el cinturón de seguridad.</p></article>
+          <article class="fine-type ft-grave"><h4>Grave</h4><p>Faltas que ponen en peligro la vida, como pasarse la luz roja o conducir a exceso de velocidad.</p></article>
+          <article class="fine-type ft-administrativa"><h4>Administrativa</h4><p>Faltas de papeles o trámites, como circular sin tarjeta de circulación o con documentos vencidos.</p></article>
+          <article class="fine-type ft-sancion_economica"><h4>Sanción económica</h4><p>Multa que se paga con una cantidad de dinero, indicada en pesos en el detalle de cada multa.</p></article>
+          <article class="fine-type ft-corralon"><h4>Corralón</h4><p>Cuando el vehículo se lleva a un depósito. Su liberación puede tener costos adicionales.</p></article>
+          <article class="fine-type ft-estatus"><h4>Estatus</h4><p><strong>Pendiente</strong>: aún no se paga. <strong>Pagada</strong>: la deuda ya quedó saldada.</p></article>
+        </div>
+        <p class="mf-hint">Esta clasificación es orientativa. Los montos y las sanciones oficiales los define la autoridad de tránsito.</p>
+
+        <!-- TUS MULTAS: solo lectura para el usuario; las genera el administrador. Datos desde Supabase (js/multas.js). -->
+        <div class="my-fines" id="tusMultas">
+          <h3><i class="bi bi-receipt"></i> Tus multas</h3>
+          <p class="mf-sub">Aquí aparecen las multas que la administración registró a tu nombre. Solo puedes consultarlas, marcarlas como pagadas o dejarlas para después.</p>
+          <p id="myFinesStatus" class="mf-sub" aria-live="polite"></p>
+          <div id="myFinesBox"></div>
+        </div>
       </div>
     </section>
 
@@ -295,7 +319,7 @@
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Aprende preguntando</span>
-          <h2>Asistente virtual <span>CECytoVial</span></h2>
+          <h2>Asistente virtual <span>CECYTOVIAL</span></h2>
           <p>Consulta el banco educativo de preguntas frecuentes. Si no hay una coincidencia, podrás abrir una IA externa.</p>
         </div>
         <div class="chat-layout">
@@ -321,7 +345,7 @@
             <div id="chatMessages" class="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
               <div class="message bot-message">
                 <span class="message-avatar"><i class="bi bi-robot"></i></span>
-                <div class="message-content">¡Hola! Soy el asistente educativo de CECytoVial. Escribe una pregunta o selecciona una sugerencia para comenzar.</div>
+                <div class="message-content">¡Hola! Soy el asistente educativo de CECYTOVIAL. Escribe una pregunta o selecciona una sugerencia para comenzar.</div>
               </div>
             </div>
             <form id="chatForm" class="chat-input-row">
@@ -540,7 +564,7 @@
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Hecho para aprender y compartir</span>
-          <h2>Equipo <span>CECytoVial</span></h2>
+          <h2>Equipo <span>CECYTOVIAL</span></h2>
           <p>Proyecto académico del CECyTEM Plantel Villa Victoria.</p>
         </div>
         <div class="team-placeholder">
@@ -600,8 +624,8 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="navbar-brand d-inline-flex align-items-center gap-2" href="#inicio">
-          <span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span>
-          <span><strong>CECytoVial</strong><small class="d-block">CECyTEM · Villa Victoria</small></span>
+          <img class="brand-logo" src="assets/img/brand/cecytem-logo.jpg" alt="Logo de CECYTEM" width="46" height="46">
+          <span><strong class="brand-name">CECYTOVIAL</strong><small class="d-block">CECyTEM · Villa Victoria</small></span>
         </a>
         <p>La seguridad vial comienza contigo. Aprende, previene y comparte el camino.</p>
       </div>
@@ -632,7 +656,7 @@
       <p>Las fuentes pueden actualizarse; confirma siempre la versión vigente antes de tomar decisiones administrativas o legales.</p>
     </div>
     <div class="container footer-bottom">
-      <span>© <span id="currentYear"></span> CECytoVial · Proyecto educativo</span>
+      <span>© <span id="currentYear"></span> CECYTOVIAL · Proyecto educativo</span>
       <span>Desarrollado con responsabilidad ciudadana <i class="bi bi-heart-fill"></i></span>
     </div>
   </footer>
@@ -695,6 +719,8 @@
 
   <script src="js/app.js" defer></script>
   <script src="js/account.js" defer></script>
+  <script src="js/multas.js" defer></script>
+  <script src="js/enhance.js" defer></script>
   <!-- Chart.js (CDN) para el módulo de Estadística e Impacto -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
   <script>

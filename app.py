@@ -7,7 +7,7 @@ Servidor CECYTO Vial (Flask + Supabase).
 import os
 import re
 import secrets
-from datetime import timedelta
+from datetime import date, datetime, timedelta, timezone
 from functools import wraps
 
 from dotenv import load_dotenv
@@ -191,12 +191,21 @@ def admin_panel():
     except Exception:
         users, feedback = [], []
         flash("No se pudieron leer los datos de Supabase.")
+    # Multas: se leen aparte para que el panel siga funcionando si aún no se creó la tabla.
+    try:
+        multas = (supabase.table("fines").select("*, users(nombre,correo)")
+                  .order("fecha", desc=True).limit(1000).execute().data)
+    except Exception:
+        multas = []
+        flash("La tabla de multas todavía no existe. Ejecuta supabase_multas.sql en Supabase.")
     opiniones = [f for f in feedback if f["tipo"] == "opinion"]
     propuestas = [f for f in feedback if f["tipo"] == "propuesta"]
     ratings = [f["calificacion"] for f in opiniones if f.get("calificacion")]
     promedio = round(sum(ratings) / len(ratings), 1) if ratings else None
     return render_template("admin.html", users=users, opiniones=opiniones,
-                           propuestas=propuestas, promedio=promedio,
+                           propuestas=propuestas, promedio=promedio, multas=multas,
+                           multas_pendientes=sum(1 for m in multas if m["estatus"] == "pendiente"),
+                           usuarios_multables=[u for u in users if u["rol"] != "admin"],
                            admin_name=session.get("user_name", "Admin"),
                            current_id=session["user_id"])
 
@@ -471,6 +480,137 @@ def admin_delete_feedback(fid):
         return jsonify(message="Registro eliminado."), 200
     except Exception:
         return jsonify(error="No se pudo eliminar."), 503
+
+
+# =====================================================================
+# MULTAS
+#  Admin   : crea, lee, actualiza y elimina multas (CRUD completo).
+#  Usuario : solo ve las suyas y puede marcarlas como pagadas.
+# =====================================================================
+FINE_TYPES = {"leve", "media", "grave", "administrativa", "sancion_economica"}
+PLATE_RE = re.compile(r"^[A-Z0-9-]{3,12}$")
+
+
+def _now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def _fine_from_body(d):
+    """Valida y normaliza los datos de una multa. Devuelve (datos, mensaje_de_error)."""
+    try:
+        fecha = date.fromisoformat(str(d.get("fecha", ""))[:10])
+    except ValueError:
+        return None, "La fecha no es válida."
+    if fecha > date.today() + timedelta(days=1):
+        return None, "La fecha de la multa no puede ser futura."
+    matricula = _txt(d.get("matricula"), 12).upper().replace(" ", "")
+    if not PLATE_RE.match(matricula):
+        return None, "Escribe una matrícula válida (letras, números y guiones)."
+    if d.get("tipo") not in FINE_TYPES:
+        return None, "Elige un tipo de multa válido."
+    infraccion = _txt(d.get("infraccion"), 300)
+    if not infraccion:
+        return None, "Describe la infracción."
+    try:
+        monto = round(float(d.get("monto") or 0), 2)
+    except (TypeError, ValueError):
+        return None, "El monto no es válido."
+    if not 0 <= monto <= 1000000:
+        return None, "El monto debe estar entre 0 y 1,000,000."
+    estatus = d.get("estatus") or "pendiente"
+    if estatus not in ("pendiente", "pagada"):
+        return None, "El estatus debe ser pendiente o pagada."
+    return {"fecha": fecha.isoformat(), "matricula": matricula, "tipo": d["tipo"],
+            "infraccion": infraccion, "monto": monto, "corralon": bool(d.get("corralon")),
+            "estatus": estatus}, None
+
+
+@app.post("/api/admin/multas")
+@admin_required
+def admin_create_fine():
+    d = _body()
+    data, err = _fine_from_body(d)
+    if err:
+        return jsonify(error=err), 400
+    uid = _txt(d.get("user_id"), 64)
+    try:
+        t = _target_user(uid)
+        if not t or t["rol"] == "admin":
+            return jsonify(error="Elige un usuario válido para asignar la multa."), 400
+        row = dict(data, user_id=uid)
+        if data["estatus"] == "pagada":
+            row.update(fecha_pago=_now(), pagada_por="admin")
+        supabase.table("fines").insert(row).execute()
+        return jsonify(message="Multa creada."), 201
+    except Exception:
+        return jsonify(error="No se pudo guardar la multa."), 503
+
+
+@app.put("/api/admin/multas/<int:fid>")
+@admin_required
+def admin_update_fine(fid):
+    d = _body()
+    data, err = _fine_from_body(d)
+    if err:
+        return jsonify(error=err), 400
+    try:
+        cur = supabase.table("fines").select("id,estatus").eq("id", fid).limit(1).execute().data
+        if not cur:
+            return jsonify(error="Multa no encontrada."), 404
+        upd = dict(data)
+        uid = _txt(d.get("user_id"), 64)
+        if uid:
+            t = _target_user(uid)
+            if not t or t["rol"] == "admin":
+                return jsonify(error="Elige un usuario válido para asignar la multa."), 400
+            upd["user_id"] = uid
+        if data["estatus"] == "pagada" and cur[0]["estatus"] != "pagada":
+            upd.update(fecha_pago=_now(), pagada_por="admin")
+        elif data["estatus"] == "pendiente":
+            upd.update(fecha_pago=None, pagada_por=None)
+        supabase.table("fines").update(upd).eq("id", fid).execute()
+        return jsonify(message="Multa actualizada."), 200
+    except Exception:
+        return jsonify(error="No se pudo actualizar la multa."), 503
+
+
+@app.delete("/api/admin/multas/<int:fid>")
+@admin_required
+def admin_delete_fine(fid):
+    try:
+        res = supabase.table("fines").delete().eq("id", fid).execute()
+        if not res.data:
+            return jsonify(error="Multa no encontrada."), 404
+        return jsonify(message="Multa eliminada."), 200
+    except Exception:
+        return jsonify(error="No se pudo eliminar la multa."), 503
+
+
+@app.get("/api/mis-multas")
+@login_required
+def my_fines():
+    try:
+        res = (supabase.table("fines")
+               .select("id,fecha,matricula,tipo,infraccion,monto,corralon,estatus,fecha_pago,pagada_por")
+               .eq("user_id", session["user_id"]).order("fecha", desc=True).limit(200).execute())
+        return jsonify(res.data)
+    except Exception:
+        return jsonify(error="No se pudieron leer tus multas."), 503
+
+
+@app.post("/api/mis-multas/<int:fid>/pagar")
+@login_required
+def pay_my_fine(fid):
+    """El usuario solo puede cambiar el estatus de SUS multas pendientes a «pagada»."""
+    try:
+        res = (supabase.table("fines")
+               .update({"estatus": "pagada", "fecha_pago": _now(), "pagada_por": "usuario"})
+               .eq("id", fid).eq("user_id", session["user_id"]).eq("estatus", "pendiente").execute())
+        if not res.data:
+            return jsonify(error="La multa no existe o ya estaba pagada."), 404
+        return jsonify(message="Multa marcada como pagada."), 200
+    except Exception:
+        return jsonify(error="No se pudo actualizar la multa."), 503
 
 
 # --- API: estadísticas de Villa Victoria (lectura dinámica) -----------------

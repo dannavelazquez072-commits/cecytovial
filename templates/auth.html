@@ -3,42 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05270B">
   <title>CECYTOVIAL · Acceso</title>
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <style>
-    /* Conserva la paleta bosque y cielo del sitio original. */
-    body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#f4f8ef,#e4f1e8);padding:1rem}
-    .auth{width:min(100%,470px);background:#fff;border:1px solid #dce8d8;border-radius:24px;padding:clamp(1.4rem,5vw,2.5rem);box-shadow:0 18px 60px #05270b18}
-    .auth h1{color:#05270B;margin:.2rem 0}.auth label{display:block;font-weight:700;margin-top:1rem}
-    .auth input{width:100%;padding:.85rem;border:1px solid #cbd8c8;border-radius:10px}
-    .auth button{width:100%;margin-top:1.3rem;background:#2F5C1A;color:white;border:0;padding:.9rem;border-radius:10px;font-weight:700}
-    .auth a{color:#2F5C1A}.notice{background:#fff3cd;padding:.7rem;border-radius:8px}
+    :root{--forest:#05270B;--olive:#2F5C1A;--apple:#8AB640;--ink:#17251b;--muted:#637168}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:var(--ink);display:grid;place-items:center;padding:1.2rem;position:relative;overflow-x:hidden;
+      background:linear-gradient(130deg,#03180a,#0d3a13 35%,#2F5C1A 70%,#6aa22a);background-size:260% 260%;animation:bgMove 18s ease-in-out infinite alternate}
+    @keyframes bgMove{to{background-position:100% 100%}}
+    /* Burbujas verdes flotando de fondo */
+    .bubbles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+    .bubbles span{position:absolute;bottom:-160px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff55,#8AB64022 60%,transparent);animation:rise linear infinite}
+    .bubbles span:nth-child(1){left:6%;width:90px;height:90px;animation-duration:19s}
+    .bubbles span:nth-child(2){left:18%;width:44px;height:44px;animation-duration:13s;animation-delay:-4s}
+    .bubbles span:nth-child(3){left:34%;width:130px;height:130px;animation-duration:24s;animation-delay:-9s}
+    .bubbles span:nth-child(4){left:52%;width:60px;height:60px;animation-duration:16s;animation-delay:-2s}
+    .bubbles span:nth-child(5){left:68%;width:110px;height:110px;animation-duration:21s;animation-delay:-12s}
+    .bubbles span:nth-child(6){left:82%;width:50px;height:50px;animation-duration:14s;animation-delay:-6s}
+    .bubbles span:nth-child(7){left:92%;width:80px;height:80px;animation-duration:18s;animation-delay:-10s}
+    @keyframes rise{to{transform:translateY(-125vh) rotate(160deg)}}
+    .wrap{position:relative;z-index:1;width:min(100%,1020px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(1rem,4vw,3rem)}
+    /* Lado izquierdo: mascota + bienvenida */
+    .hello{color:#fff;text-align:center;animation:fromLeft .9s ease both}
+    @keyframes fromLeft{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+    .mascot{width:auto;max-width:100%;max-height:46vh;filter:drop-shadow(0 22px 28px #0007);animation:bob 3.6s ease-in-out infinite;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+    .hello h2{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(1.5rem,3vw,2.2rem);margin:.4rem 0 .3rem}
+    .hello p{margin:0 auto;max-width:360px;color:#dcecd3}
+    /* Tarjeta del formulario */
+    .auth{background:#ffffffef;backdrop-filter:blur(10px);border:1px solid #ffffff80;border-radius:28px;padding:clamp(1.4rem,4vw,2.4rem);box-shadow:0 30px 80px #00000055;animation:fromBelow .8s .1s ease both}
+    @keyframes fromBelow{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+    .brandrow{display:flex;align-items:center;gap:.75rem;margin-bottom:1rem}
+    .brandrow img{width:54px;height:54px;border-radius:50%;border:3px solid var(--apple);background:#fff;object-fit:cover;box-shadow:0 6px 16px #05270b30}
+    .brandrow strong{display:block;font-family:Poppins,sans-serif;letter-spacing:.07em;font-size:1.25rem;color:var(--forest);line-height:1.1}
+    .brandrow small{color:var(--muted);font-weight:600}
+    .auth h1{font-family:Poppins,sans-serif;font-weight:800;color:var(--forest);font-size:1.7rem;margin:.2rem 0}
+    .auth p.sub{color:var(--muted);margin:.1rem 0 .4rem}
+    .field{position:relative;margin-top:1rem}
+    .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:.3rem;color:var(--forest)}
+    .field i.ico{position:absolute;left:.9rem;bottom:.82rem;color:var(--olive)}
+    .field input{width:100%;padding:.8rem .9rem .8rem 2.5rem;border:2px solid #d4e2cf;border-radius:14px;font-size:1rem;background:#fff;transition:border-color .2s,box-shadow .2s}
+    .field input:focus{outline:0;border-color:var(--apple);box-shadow:0 0 0 4px #8AB64033}
+    .eye{position:absolute;right:.7rem;bottom:.55rem;background:none;border:0;color:var(--olive);font-size:1.15rem;cursor:pointer;width:auto;margin:0;padding:.2rem}
+    .btn-main{width:100%;margin-top:1.4rem;border:0;border-radius:14px;padding:.95rem;font-weight:800;font-size:1rem;color:#fff;cursor:pointer;
+      background:linear-gradient(100deg,#05270B,#2F5C1A 60%,#6aa22a);box-shadow:0 12px 26px #2f5c1a55;transition:transform .2s,box-shadow .2s,filter .2s;position:relative;overflow:hidden}
+    .btn-main::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg);transition:left .6s}
+    .btn-main:hover{transform:translateY(-3px);box-shadow:0 18px 32px #2f5c1a66;filter:brightness(1.07)}.btn-main:hover::after{left:130%}
+    .btn-main:active{transform:translateY(0)}
+    .links{margin-top:1.1rem;font-size:.92rem;color:var(--muted)}.links p{margin:.3rem 0}
+    .auth a{color:var(--olive);font-weight:700;text-decoration:none}.auth a:hover{text-decoration:underline}
+    .notice{background:#fff3cd;border:1px solid #f1dc9a;color:#6b5400;padding:.7rem .9rem;border-radius:12px;margin:1rem 0 0;animation:shake .5s}
+    @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+    .tagline{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+    .tagline span{background:#ffffff1f;border:1px solid #ffffff44;border-radius:999px;padding:.3rem .8rem;font-size:.8rem;font-weight:700;color:#fff}
+    @media (max-width:860px){.wrap{grid-template-columns:1fr}.mascot{max-height:130px}.hello p,.tagline{display:none}.hello h2{font-size:1.3rem}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   </style>
 </head>
 <body>
-  <main class="auth">
-    <p><strong>CECYTOVIAL</strong> · Cultura y educación vial</p>
-    {% if mode == "register" %}
-      <h1>Crear cuenta</h1><p>Regístrate para estudiar y participar.</p>
-      <form method="post" action="/registro">
-        <label for="name">Nombre</label><input id="name" name="name" maxlength="100" autocomplete="name" required>
-        <label for="email">Correo electrónico</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
-        <label for="password">Contraseña (mínimo 10 caracteres)</label><input id="password" name="password" type="password" minlength="10" autocomplete="new-password" required>
-        <button type="submit">Crear cuenta</button>
-      </form><p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p>
-    {% elif mode == "recover" %}
-      <h1>Recuperar contraseña</h1><p>Escribe el correo asociado a tu cuenta.</p>
-      <form method="post"><label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required><button>Solicitar recuperación</button></form>
-      <p><a href="/login">Volver al inicio de sesión</a></p>
-    {% else %}
-      <h1>Bienvenido</h1><p>Inicia sesión para acceder al contenido educativo.</p>
-      <form method="post" action="/login">
-        <label for="email">Correo electrónico</label><input id="email" name="email" type="email" autocomplete="email" required>
-        <label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required>
-        <button type="submit">Iniciar sesión</button>
-      </form><p><a href="/recuperar">¿Olvidaste tu contraseña?</a></p><p>¿Aún no tienes cuenta? <a href="/registro">Regístrate</a></p>
-    {% endif %}
-    {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
-  </main>
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap">
+    <!-- Bienvenida con la mascota oficial de CECYTEM -->
+    <section class="hello">
+      <img class="mascot" src="/assets/img/brand/cecito.webp" alt="Cecito, la mascota oficial de CECYTEM, saludando" width="760" height="694">
+      <h2>¡Hola, soy Cecito!</h2>
+      <p>Te acompaño a aprender cultura y seguridad vial en Villa Victoria.</p>
+      <div class="tagline"><span><i class="bi bi-signpost-split"></i> Señales</span><span><i class="bi bi-shield-check"></i> Prevención</span><span><i class="bi bi-people"></i> Comunidad</span></div>
+    </section>
+
+    <main class="auth">
+      <div class="brandrow">
+        <img src="/assets/img/brand/cecytem-logo.jpg" alt="Logo de CECYTEM" width="54" height="54">
+        <div><strong>CECYTOVIAL</strong><small>Cultura y educación vial</small></div>
+      </div>
+      {% if mode == "register" %}
+        <h1>Crear cuenta</h1><p class="sub">Regístrate para estudiar y participar.</p>
+        <form method="post" action="/registro">
+          <div class="field"><label for="name">Nombre</label><i class="bi bi-person ico"></i><input id="name" name="name" maxlength="100" autocomplete="name" required></div>
+          <div class="field"><label for="email">Correo electrónico</label><i class="bi bi-envelope ico"></i><input id="email" name="email" type="email" maxlength="254" autocomplete="email" required></div>
+          <div class="field"><label for="password">Contraseña (mínimo 10 caracteres)</label><i class="bi bi-lock ico"></i><input id="password" name="password" type="password" minlength="10" autocomplete="new-password" required><button type="button" class="eye" aria-label="Mostrar u ocultar contraseña"><i class="bi bi-eye"></i></button></div>
+          <button class="btn-main" type="submit">Crear cuenta</button>
+        </form>
+        <div class="links"><p>¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></p></div>
+      {% elif mode == "recover" %}
+        <h1>Recuperar contraseña</h1><p class="sub">Escribe el correo asociado a tu cuenta.</p>
+        <form method="post">
+          <div class="field"><label for="email">Correo electrónico</label><i class="bi bi-envelope ico"></i><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <button class="btn-main" type="submit">Solicitar recuperación</button>
+        </form>
+        <div class="links"><p><a href="/login">Volver al inicio de sesión</a></p></div>
+      {% else %}
+        <h1>Bienvenido</h1><p class="sub">Inicia sesión para acceder al contenido educativo.</p>
+        <form method="post" action="/login">
+          <div class="field"><label for="email">Correo electrónico</label><i class="bi bi-envelope ico"></i><input id="email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="password">Contraseña</label><i class="bi bi-lock ico"></i><input id="password" name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar u ocultar contraseña"><i class="bi bi-eye"></i></button></div>
+          <button class="btn-main" type="submit">Iniciar sesión</button>
+        </form>
+        <div class="links"><p><a href="/recuperar">¿Olvidaste tu contraseña?</a></p><p>¿Aún no tienes cuenta? <a href="/registro">Regístrate</a></p></div>
+      {% endif %}
+      {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    </main>
+  </div>
+  <script>
+    // Mostrar / ocultar contraseña
+    document.querySelectorAll('.eye').forEach(b => b.addEventListener('click', () => {
+      const i = b.parentElement.querySelector('input'); const show = i.type === 'password';
+      i.type = show ? 'text' : 'password'; b.firstElementChild.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+    }));
+  </script>
 </body>
 </html>

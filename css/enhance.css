@@ -1,0 +1,93 @@
+/* =====================================================================
+   MEJORAS VISUALES (se cargan DESPUÉS de styles.css; solo agregan/ajustan).
+   Paleta verde del sitio: --forest #05270B · --olive #2F5C1A · --apple #8AB640
+   Para quitar todas las mejoras basta con borrar el <link> de este archivo en index.html.
+   ===================================================================== */
+:root{--grad-green:linear-gradient(135deg,#05270B 0%,#1f5a17 55%,#8AB640 120%)}
+html{scroll-behavior:smooth}
+h1,h2,h3,.navbar-brand strong{font-family:"Poppins",Inter,ui-sans-serif,system-ui,sans-serif}
+
+/* ---------- Encabezado ---------- */
+.site-header{background:linear-gradient(100deg,#05270B,#1b4a13 70%,#2F5C1A);border-bottom:3px solid #8AB640;transition:box-shadow .3s}
+.brand-logo{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #8AB640;box-shadow:0 4px 14px #0004;transition:transform .4s}
+.navbar-brand:hover .brand-logo{transform:rotate(-8deg) scale(1.06)}
+.brand-name{letter-spacing:.06em;text-transform:uppercase;font-size:1.15rem}
+.site-header .nav-link{position:relative;color:#e3f0dc!important;font-weight:600;font-size:.9rem}
+.site-header .nav-link::after{content:"";position:absolute;left:.7rem;right:.7rem;bottom:.2rem;height:2px;background:#8AB640;transform:scaleX(0);transition:transform .25s}
+.site-header .nav-link:hover::after,.site-header .nav-link.active::after{transform:scaleX(1)}
+
+/* ---------- Portada (hero) ---------- */
+.hero-section{position:relative;background:radial-gradient(circle at 12% 18%,#e4f5d2 0,transparent 38%),radial-gradient(circle at 88% 12%,#cfe9b5 0,transparent 36%),linear-gradient(120deg,#f5fbee,#e5f3d6,#f2f9e8);background-size:140% 140%;animation:heroShift 16s ease-in-out infinite alternate}
+@keyframes heroShift{to{background-position:100% 60%}}
+.hero-section::before,.hero-section::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(2px);opacity:.55}
+.hero-section::before{width:280px;height:280px;left:-90px;bottom:-110px;background:radial-gradient(circle,#8AB64055,transparent 70%);animation:blob 11s ease-in-out infinite}
+.hero-section::after{width:220px;height:220px;right:30%;top:-70px;background:radial-gradient(circle,#2F5C1A33,transparent 70%);animation:blob 13s ease-in-out infinite reverse}
+@keyframes blob{50%{transform:translate(30px,26px) scale(1.12)}}
+.hero-copy{position:relative;z-index:2;animation:slideIn .8s ease both}
+.hero-copy h1{background:linear-gradient(100deg,#05270B 30%,#2F5C1A 70%,#6aa22a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-copy h1 span{-webkit-text-fill-color:transparent}
+@keyframes slideIn{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.btn-primary-custom{background:var(--grad-green);border:0;box-shadow:0 10px 24px #2f5c1a40;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn-primary-custom:hover{transform:translateY(-3px);box-shadow:0 16px 30px #2f5c1a55;filter:brightness(1.08)}
+.btn-outline-custom{transition:transform .2s,background .2s,color .2s}.btn-outline-custom:hover{transform:translateY(-3px)}
+.hero-photo{position:relative;height:460px;border-radius:34px;overflow:hidden;background:#cfe6bd;box-shadow:0 26px 60px #05270b30;border:6px solid #fff;animation:popIn .9s .15s ease both}
+@keyframes popIn{from{opacity:0;transform:scale(.92) rotate(2deg)}to{opacity:1;transform:none}}
+.hero-photo .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;transform:scale(1.04);animation:slowZoom 18s ease-in-out infinite alternate}
+@keyframes slowZoom{to{transform:scale(1.14)}}
+.hero-photo .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,#05270b00 35%,#05270bcc 100%)}
+.hero-mascot{position:absolute;z-index:3;right:2px;bottom:-6px;width:min(60%,290px);height:auto;filter:drop-shadow(0 14px 18px #0006);transform-origin:50% 100%;animation:mascotBob 3.4s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.hero-photo .visual-caption{z-index:4;left:16px;right:auto;bottom:16px;max-width:46%;background:#ffffffec;backdrop-filter:blur(4px)}
+.float-chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:.4rem;background:#fff;color:#05270B;font-weight:800;font-size:.78rem;padding:.45rem .8rem;border-radius:999px;box-shadow:0 8px 20px #0003;animation:chipFloat 4s ease-in-out infinite}
+.float-chip i{color:#2F5C1A}.chip-a{top:18px;left:16px}.chip-b{top:64px;right:16px;animation-delay:-1.3s}.chip-c{top:130px;left:16px;animation-delay:-2.4s}
+@keyframes chipFloat{50%{transform:translateY(-8px)}}
+
+/* ---------- Franja de cifras ---------- */
+.stats-strip{background:var(--grad-green)}
+.stats-grid strong{text-shadow:0 2px 12px #0005}
+
+/* ---------- Títulos de sección ---------- */
+.section-heading .eyebrow{background:#e8f4da;padding:.35rem .8rem;border-radius:999px}
+.section-heading h2::after{content:"";display:block;width:70px;height:5px;margin:.8rem auto 0;border-radius:9px;background:linear-gradient(90deg,#2F5C1A,#8AB640)}
+.section-pad:nth-of-type(even){background:linear-gradient(180deg,#f7faf3,#fff)}
+
+/* ---------- Tarjetas ---------- */
+.info-card,.fine-card,.team-card,.rule-card,.safety-card,.sign-card,.emergency-card,.form-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.info-card:hover,.fine-card:hover,.rule-card:hover,.safety-card:hover,.sign-card:hover,.emergency-card:hover{transform:translateY(-6px);box-shadow:0 18px 38px #05270b1c;border-color:#b9d79a}
+.icon-bubble{transition:transform .35s}.info-card:hover .icon-bubble{transform:scale(1.12) rotate(-6deg)}
+
+/* ---------- Aparición al desplazarse ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- Pie ---------- */
+.site-footer{background:linear-gradient(160deg,#0b2d16,#123A5E)}
+
+/* ---------- Sección MULTAS: tipos, glosario y «Tus multas» ---------- */
+.fine-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin:2.2rem 0}
+.fine-type{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.2rem;position:relative;overflow:hidden}
+.fine-type::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,#8AB640)}
+.fine-type h4{font-size:1rem;font-weight:800;color:var(--forest);margin:.2rem 0 .4rem}.fine-type p{font-size:.86rem;color:var(--muted);margin:0}
+.ft-leve{--c:#8AB640}.ft-media{--c:#e5a823}.ft-grave{--c:#d9534f}.ft-administrativa{--c:#29789E}.ft-sancion_economica{--c:#7a4bb0}.ft-corralon{--c:#45534c}.ft-estatus{--c:#2F5C1A}
+.my-fines{margin-top:3rem;background:linear-gradient(160deg,#f3f9ea,#fff);border:1px solid #d6e8c4;border-radius:28px;padding:clamp(1.2rem,3vw,2.2rem);box-shadow:0 16px 40px #05270b12}
+.my-fines h3{font-weight:850;color:var(--forest);margin-bottom:.3rem}
+.my-fines .mf-sub{color:var(--muted);font-size:.92rem}
+.mf-good{display:flex;align-items:center;gap:1.2rem;background:#fff;border:2px dashed #8AB640;border-radius:22px;padding:1.4rem;margin-top:1rem;animation:popIn .6s ease both}
+.mf-good img{width:110px;height:auto;flex:none;animation:mascotBob 3.4s ease-in-out infinite}
+.mf-good h4{font-weight:850;color:var(--olive);margin:0 0 .3rem}.mf-good p{margin:0;color:#4e6252}
+.mf-block-title{font-weight:800;color:var(--forest);margin:1.6rem 0 .8rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.mf-total{font-size:.85rem;background:#fff0cf;color:#8b5a08;border-radius:999px;padding:.2rem .7rem;font-weight:800}
+.mf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1rem}
+.mf-card{background:#fff;border:1px solid var(--line);border-left:6px solid #e5a823;border-radius:18px;padding:1.2rem;box-shadow:0 8px 22px #05270b0d;animation:popIn .5s ease both}
+.mf-card.is-paid{border-left-color:#2F5C1A;opacity:.92}
+.mf-card dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .8rem;margin:.8rem 0;font-size:.88rem}
+.mf-card dt{color:var(--muted);font-weight:600}.mf-card dd{margin:0;color:var(--ink);font-weight:600;word-break:break-word}
+.mf-badge{display:inline-block;font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:.28rem .55rem}
+.mf-leve{background:#e5f2d8;color:#35591b}.mf-media{background:#fff0cf;color:#8b5a08}.mf-grave{background:#ffe0de;color:#9b3029}
+.mf-administrativa{background:#e3edf7;color:#123A5E}.mf-sancion_economica{background:#efe6fb;color:#5b2a86}
+.mf-pend{background:#fff0cf;color:#8b5a08}.mf-paid{background:#dff3d2;color:#2F5C1A}
+.mf-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.mf-hint{font-size:.8rem;color:var(--muted);margin-top:1rem}
+.mf-flash{background:#e7f6dc;border:1px solid #b9d79a;color:#2F5C1A;border-radius:12px;padding:.7rem 1rem;font-weight:700;margin-top:1rem}
+@media (max-width:991px){.hero-photo{height:400px;margin-top:1rem}.mf-good{flex-direction:column;text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}

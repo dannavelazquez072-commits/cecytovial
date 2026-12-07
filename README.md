@@ -206,12 +206,14 @@ El servidor Flask (`app.py`) guarda todo en Supabase (PostgreSQL). Ya no se usa 
 | Usuario | Su cuenta | Registro (`/registro`) | Mi cuenta | Nombre y contraseña | Eliminar mi cuenta |
 | Admin | Usuarios | Nuevo usuario (siempre rol `usuario`) | Pestaña Usuarios | Nombre, correo, contraseña | Eliminar (no admins) |
 | Admin | Opiniones y propuestas de todos | — | Pestañas del panel | Editar (moderación) | Eliminar |
+| Admin | Multas (tabla `fines`) | Nueva multa (usuario, fecha, matrícula, tipo, infracción, monto, corralón, estatus) | Pestaña Multas | Editar y cambiar estatus | Eliminar |
+| Usuario | Sus multas | — (las crea el admin) | Sección Multas > «Tus multas» | Solo marcar como pagada (o «Ver más tarde») | — (no puede eliminar ni editar) |
 
 El rol `admin` solo se crea con `python crear_admin.py` o desde el SQL Editor de Supabase; nunca desde la web.
 
 ### Puesta en marcha local
 
-1. Ejecuta `supabase_schema.sql` en el SQL Editor de Supabase.
+1. Ejecuta `supabase_schema.sql` y después `supabase_multas.sql` en el SQL Editor de Supabase.
 2. Copia `.env.example` como `.env` y rellena `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` y `SECRET_KEY`.
 3. `pip install -r requirements.txt`
 4. `python crear_admin.py` (crea el administrador).

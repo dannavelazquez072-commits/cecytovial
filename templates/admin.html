@@ -11,13 +11,21 @@
     .stat-card{border:1px solid #dce8d8;border-radius:16px}.stat-card .num{font-size:2rem;font-weight:800;color:#2F5C1A}
     .nav-tabs .nav-link.active{color:#05270B;font-weight:700;border-bottom:3px solid #8AB640}.nav-tabs .nav-link{color:#2F5C1A}
     .cell-text{max-width:420px;white-space:pre-wrap;word-break:break-word}
-    body{background:#f4f8ef}
+    body{background:linear-gradient(180deg,#eaf3e1 0,#f4f8ef 260px)}
+    .brand-logo{width:42px;height:42px;border-radius:50%;background:#fff;object-fit:cover;border:2px solid #8AB640}
+    .bg-forest{background:linear-gradient(100deg,#05270B,#1d4a14)!important}
+    .stat-card{transition:transform .2s,box-shadow .2s}.stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #05270b18}
+    .stat-card.warn .num{color:#b45309}
+    .tipo-leve{background:#e5f2d8;color:#35591b}.tipo-media{background:#fff0cf;color:#8b5a08}.tipo-grave{background:#ffe0de;color:#9b3029}
+    .tipo-administrativa{background:#e3edf7;color:#123A5E}.tipo-sancion_economica{background:#efe6fb;color:#5b2a86}
+    .badge-tipo{font-weight:700;padding:.35em .6em;border-radius:8px}
+    .fade-in{animation:fadeUp .5s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
   </style>
 </head>
 <body>
   <nav class="navbar navbar-dark bg-forest">
     <div class="container">
-      <span class="navbar-brand"><i class="bi bi-shield-lock-fill"></i> CECYTO Vial · Administración</span>
+      <span class="navbar-brand d-flex align-items-center gap-2"><img class="brand-logo" src="/assets/img/brand/cecytem-logo.jpg" alt="Logo CECYTEM"><span><strong>CECYTOVIAL</strong> · Administración</span></span>
       <div class="d-flex align-items-center gap-3 text-white">
         <small><i class="bi bi-person-circle"></i> {{ admin_name }}</small>
         <form method="post" action="/logout" class="m-0"><button class="btn btn-sm btn-outline-light">Cerrar sesión</button></form>
@@ -30,16 +38,18 @@
     <div id="pageAlert" class="alert alert-danger d-none" role="alert"></div>
 
     <div class="row g-3 mb-4">
-      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Usuarios registrados</small><div class="num">{{ users|length }}</div></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Opiniones</small><div class="num">{{ opiniones|length }}</div></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Propuestas</small><div class="num">{{ propuestas|length }}</div></div></div>
-      <div class="col-6 col-lg-3"><div class="stat-card bg-white p-3"><small class="text-muted">Calificación promedio</small><div class="num">{{ promedio if promedio is not none else '—' }}</div></div></div>
+      <div class="col-6 col-md-4 col-xl fade-in"><div class="stat-card bg-white p-3"><small class="text-muted">Usuarios registrados</small><div class="num">{{ users|length }}</div></div></div>
+      <div class="col-6 col-md-4 col-xl fade-in"><div class="stat-card bg-white p-3"><small class="text-muted">Opiniones</small><div class="num">{{ opiniones|length }}</div></div></div>
+      <div class="col-6 col-md-4 col-xl fade-in"><div class="stat-card bg-white p-3"><small class="text-muted">Propuestas</small><div class="num">{{ propuestas|length }}</div></div></div>
+      <div class="col-6 col-md-6 col-xl fade-in"><div class="stat-card bg-white p-3"><small class="text-muted">Calificación promedio</small><div class="num">{{ promedio if promedio is not none else '—' }}</div></div></div>
+      <div class="col-6 col-md-6 col-xl fade-in"><div class="stat-card warn bg-white p-3"><small class="text-muted">Multas pendientes</small><div class="num">{{ multas_pendientes }}</div></div></div>
     </div>
 
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-op" type="button">Opiniones ({{ opiniones|length }})</button></li>
       <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-pr" type="button">Propuestas ({{ propuestas|length }})</button></li>
       <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-us" type="button">Usuarios ({{ users|length }})</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-mu" type="button">Multas ({{ multas|length }})</button></li>
     </ul>
 
     <div class="tab-content bg-white border border-top-0 rounded-bottom p-3">
@@ -119,6 +129,44 @@
         </div>
         <small class="text-muted">El rol «admin» solo se asigna desde la base de datos (crear_admin.py o SQL Editor), nunca desde esta pantalla.</small>
       </div>
+      <!-- Multas: crear / leer / editar / eliminar -->
+      <div class="tab-pane fade" id="tab-mu">
+        {% set tipos = {'leve':'Leve','media':'Media','grave':'Grave','administrativa':'Administrativa','sancion_economica':'Sanción económica'} %}
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+          <small class="text-muted">Las multas que genere aquí le aparecen al usuario en su sección «Tus multas».</small>
+          <button class="btn btn-olive btn-sm" id="btnNewFine"><i class="bi bi-plus-circle"></i> Nueva multa</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-light"><tr><th>Fecha</th><th>Matrícula</th><th>Usuario</th><th>Tipo</th><th>Infracción</th><th class="text-end">Monto</th><th>Corralón</th><th>Estatus</th><th class="text-end">Acciones</th></tr></thead>
+            <tbody>
+            {% for m in multas %}
+              <tr>
+                <td class="text-nowrap">{{ m.fecha }}</td>
+                <td><strong>{{ m.matricula }}</strong></td>
+                <td>{{ m.users.nombre if m.users else '—' }}<br><small class="text-muted">{{ m.users.correo if m.users else '' }}</small></td>
+                <td><span class="badge-tipo tipo-{{ m.tipo }}">{{ tipos.get(m.tipo, m.tipo) }}</span></td>
+                <td class="cell-text">{{ m.infraccion }}</td>
+                <td class="text-end text-nowrap">${{ '{:,.2f}'.format(m.monto|float) }}</td>
+                <td>{{ 'Sí' if m.corralon else 'No' }}</td>
+                <td>
+                  {% if m.estatus == 'pagada' %}
+                    <span class="badge text-bg-success"><i class="bi bi-check-circle"></i> Pagada</span>
+                    <br><small class="text-muted">{{ 'Marcada por el usuario' if m.pagada_por == 'usuario' else 'Registrada por admin' }}{% if m.fecha_pago %} · {{ m.fecha_pago[:10] }}{% endif %}</small>
+                  {% else %}
+                    <span class="badge text-bg-warning">Pendiente</span>
+                  {% endif %}
+                </td>
+                <td class="text-end text-nowrap">
+                  <button class="btn btn-sm btn-outline-success js-edit-fine" data-id="{{ m.id }}" data-user="{{ m.user_id }}" data-fecha="{{ m.fecha }}" data-matricula="{{ m.matricula }}" data-tipo="{{ m.tipo }}" data-infraccion="{{ m.infraccion }}" data-monto="{{ m.monto }}" data-corralon="{{ '1' if m.corralon else '0' }}" data-estatus="{{ m.estatus }}" title="Editar"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-outline-danger js-del-fine" data-id="{{ m.id }}" data-matricula="{{ m.matricula }}" title="Eliminar"><i class="bi bi-trash"></i></button>
+                </td>
+              </tr>
+            {% else %}<tr><td colspan="9" class="text-center text-muted py-4">Aún no hay multas registradas.</td></tr>{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -150,6 +198,35 @@
         <div class="mb-1"><label class="form-label" for="fComentario">Comentario / descripción</label><textarea class="form-control" id="fComentario" rows="4" maxlength="600"></textarea></div>
       </div>
       <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-olive" id="btnSaveFb">Guardar</button></div>
+    </div></div>
+  </div>
+
+
+  <!-- Modal: crear / editar multa -->
+  <div class="modal fade" id="fineModal" tabindex="-1" aria-labelledby="fineModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title" id="fineModalTitle">Nueva multa</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+      <div class="modal-body">
+        <div class="alert alert-danger d-none" id="fineErr" role="alert"></div>
+        <input type="hidden" id="mId">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="mUser">Usuario al que se le asigna</label>
+            <select class="form-select" id="mUser">
+              <option value="">Elige un usuario…</option>
+              {% for u in usuarios_multables %}<option value="{{ u.id }}">{{ u.nombre }} · {{ u.correo }}</option>{% endfor %}
+            </select></div>
+          <div class="col-md-3"><label class="form-label" for="mFecha">Fecha</label><input class="form-control" id="mFecha" type="date"></div>
+          <div class="col-md-3"><label class="form-label" for="mMatricula">Matrícula</label><input class="form-control text-uppercase" id="mMatricula" maxlength="12" placeholder="ABC-123-D"></div>
+          <div class="col-md-6"><label class="form-label" for="mTipo">Tipo de multa</label>
+            <select class="form-select" id="mTipo"><option value="leve">Leve</option><option value="media">Media</option><option value="grave">Grave</option><option value="administrativa">Administrativa</option><option value="sancion_economica">Sanción económica</option></select></div>
+          <div class="col-md-3"><label class="form-label" for="mMonto">Monto (MXN)</label><input class="form-control" id="mMonto" type="number" min="0" step="0.01" value="0"></div>
+          <div class="col-md-3"><label class="form-label" for="mEstatus">Estatus</label>
+            <select class="form-select" id="mEstatus"><option value="pendiente">Pendiente</option><option value="pagada">Pagada</option></select></div>
+          <div class="col-12"><label class="form-label" for="mInfraccion">Infracción (descripción)</label><textarea class="form-control" id="mInfraccion" rows="3" maxlength="300" placeholder="Ej. No respetar la luz roja del semáforo"></textarea></div>
+          <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="mCorralon"><label class="form-check-label" for="mCorralon">Incluye sanción de corralón (arrastre del vehículo)</label></div></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-light" data-bs-dismiss="modal">Cancelar</button><button class="btn btn-olive" id="btnSaveFine">Guardar</button></div>
     </div></div>
   </div>
 
@@ -212,6 +289,32 @@
   document.querySelectorAll('.js-del-fb').forEach(b => b.addEventListener('click', async () => {
     if (!confirm('¿Eliminar este registro? Esta acción no se puede deshacer.')) return;
     try { await api('DELETE', '/api/admin/feedback/' + b.dataset.id); done(); } catch (e) { pageErr(e.message); }
+  }));
+
+  // ---- Multas ----
+  const fineModal = new bootstrap.Modal($('fineModal'));
+  const today = new Date().toISOString().slice(0, 10);
+  function openFine(d) {
+    $('fineErr').classList.add('d-none');
+    $('mId').value = d ? d.id : '';
+    $('mUser').value = d ? d.user : ''; $('mFecha').value = d ? d.fecha : today; $('mFecha').max = today;
+    $('mMatricula').value = d ? d.matricula : ''; $('mTipo').value = d ? d.tipo : 'leve';
+    $('mMonto').value = d ? d.monto : '0'; $('mEstatus').value = d ? d.estatus : 'pendiente';
+    $('mInfraccion').value = d ? d.infraccion : ''; $('mCorralon').checked = d ? d.corralon === '1' : false;
+    $('fineModalTitle').textContent = d ? 'Editar multa' : 'Nueva multa';
+    fineModal.show();
+  }
+  $('btnNewFine').addEventListener('click', () => openFine(null));
+  document.querySelectorAll('.js-edit-fine').forEach(b => b.addEventListener('click', () => openFine(b.dataset)));
+  $('btnSaveFine').addEventListener('click', async () => {
+    const id = $('mId').value, body = {user_id: $('mUser').value, fecha: $('mFecha').value, matricula: $('mMatricula').value,
+      tipo: $('mTipo').value, infraccion: $('mInfraccion').value, monto: $('mMonto').value, corralon: $('mCorralon').checked, estatus: $('mEstatus').value};
+    try { await (id ? api('PUT', '/api/admin/multas/' + id, body) : api('POST', '/api/admin/multas', body)); done(); }
+    catch (e) { showErr('fineErr', e.message); }
+  });
+  document.querySelectorAll('.js-del-fine').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm(`¿Eliminar la multa de la matrícula ${b.dataset.matricula}? Esta acción no se puede deshacer.`)) return;
+    try { await api('DELETE', '/api/admin/multas/' + b.dataset.id); done(); } catch (e) { pageErr(e.message); }
   }));
   </script>
 </body>
